@@ -16,6 +16,12 @@ const frameIn = [
     component: () => import('@/views/sort/Sort')
   },
   {
+    path: '/message',
+    name: 'message',
+    meta: { auth: 0, title: '消息' },
+    component: () => import('@/views/message/Message')
+  },
+  {
     path: '/cart',
     name: 'cart',
     meta: { auth: 1, title: '购物车' },
