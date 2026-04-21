@@ -1,4 +1,5 @@
 import { getCarts, addCarts } from '@/api'
+import { mockCartItems } from '@/data/mock'
 
 const state = {
   carts: [],
@@ -22,18 +23,18 @@ const mutations = {
 }
 
 const actions = {
-  // 获取购物车列表
   async setCarts({ commit }) {
     const { data } = await getCarts()
     commit('SET_CARTS', data)
   },
-  // 添加到购物车
+  initMockCarts({ commit }) {
+    commit('SET_CARTS', [...mockCartItems])
+  },
   async addCarts({ commit }, skuData) {
     const { data } = await addCarts(skuData)
     commit('ADD_CART', data)
     return data
   },
-  // 购物车选中
   setChecked({ state, commit }, checked) {
     commit('SET_CHECKED', checked)
     let checkAll = false
@@ -44,7 +45,6 @@ const actions = {
       commit('SET_CHECKALL', checkAll)
     }
   },
-  // 购物车全选
   setCheckAll({ state, commit }) {
     if (state.carts.length === state.checked.length) {
       commit('SET_CHECKED', [])
