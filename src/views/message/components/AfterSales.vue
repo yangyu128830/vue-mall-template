@@ -1,9 +1,10 @@
 <template>
   <div class="after-sales">
     <div
-      v-for="item in afterSalesData"
+      v-for="item in afterSalesList"
       :key="item.id"
       class="after-sales-item"
+      :class="{ 'after-sales-item--unread': item.unread > 0 }"
       @click="onItemClick(item)"
     >
       <div class="after-sales-item__left">
@@ -23,57 +24,25 @@
       </div>
       <div class="after-sales-item__right">
         <van-badge v-if="item.unread > 0" :value="item.unread" class="after-sales-item__badge" />
+        <van-icon v-else name="arrow" class="after-sales-item__arrow" />
       </div>
     </div>
   </div>
 </template>
 
 <script>
-import { Image, Badge } from 'vant'
+import { mapGetters } from 'vuex'
+import { Image, Badge, Icon } from 'vant'
 
 export default {
   name: 'AfterSales',
   components: {
     [Image.name]: Image,
-    [Badge.name]: Badge
+    [Badge.name]: Badge,
+    [Icon.name]: Icon
   },
-  data() {
-    return {
-      afterSalesData: [
-        {
-          id: 1,
-          title: '您的退货申请已通过',
-          status: 'approved',
-          time: '2026-04-21 10:30',
-          unread: 1,
-          productImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=iphone%2015%20pro%20product%20photo%20white%20background&image_size=square'
-        },
-        {
-          id: 2,
-          title: '您的退款申请正在处理中',
-          status: 'processing',
-          time: '2026-04-20 15:45',
-          unread: 0,
-          productImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=macbook%20laptop%20product%20photo%20white%20background&image_size=square'
-        },
-        {
-          id: 3,
-          title: '您的换货申请已被拒绝',
-          status: 'rejected',
-          time: '2026-04-19 09:20',
-          unread: 0,
-          productImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wireless%20earbuds%20product%20photo%20white%20background&image_size=square'
-        },
-        {
-          id: 4,
-          title: '退款已到账',
-          status: 'completed',
-          time: '2026-04-18 14:10',
-          unread: 0,
-          productImage: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smart%20watch%20product%20photo%20white%20background&image_size=square'
-        }
-      ]
-    }
+  computed: {
+    ...mapGetters(['afterSalesList'])
   },
   methods: {
     getStatusText(status) {
@@ -90,7 +59,10 @@ export default {
       return `after-sales-item__status--${status}`
     },
     onItemClick(item) {
-      this.$toast(`查看售后详情：${item.title}`)
+      this.$router.push({
+        name: 'afterSalesDetail',
+        params: { id: item.id }
+      })
     }
   }
 }
@@ -110,6 +82,9 @@ export default {
   box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
   transition all 0.3s ease
 
+  &--unread
+    border-left 4px solid #667eea
+
   &:active
     transform scale(0.98)
 
@@ -127,6 +102,7 @@ export default {
     display flex
     flex-direction column
     justify-content space-between
+    height 60px
 
   &__title
     font-size 14px
@@ -175,6 +151,11 @@ export default {
     align-items center
     justify-content center
     min-width 24px
+    height 60px
+
+  &__arrow
+    color #c8c9cc
+    font-size 16px
 
   &__badge
     >>>.van-badge__content

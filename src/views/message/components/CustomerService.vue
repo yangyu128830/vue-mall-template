@@ -4,6 +4,7 @@
       v-for="item in chatList"
       :key="item.id"
       class="chat-item"
+      :class="{ 'chat-item--unread': item.unread > 0 }"
       @click="onItemClick(item)"
     >
       <div class="chat-item__left">
@@ -25,60 +26,33 @@
           <span class="chat-item__last-msg">{{ item.lastMsg }}</span>
         </div>
       </div>
+      <div class="chat-item__right">
+        <van-icon v-if="item.unread === 0" name="arrow" class="chat-item__arrow" />
+      </div>
     </div>
   </div>
 </template>
 
 <script>
-import { Image, Badge } from 'vant'
+import { mapGetters } from 'vuex'
+import { Image, Badge, Icon } from 'vant'
 
 export default {
   name: 'CustomerService',
   components: {
     [Image.name]: Image,
-    [Badge.name]: Badge
+    [Badge.name]: Badge,
+    [Icon.name]: Icon
   },
-  data() {
-    return {
-      chatList: [
-        {
-          id: 1,
-          name: '苹果官方旗舰店客服',
-          avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20customer%20service%20avatar%20woman%20smiling%20portrait&image_size=square',
-          lastMsg: '您好，您咨询的退款问题已经处理完毕，退款将在1-3个工作日内到账。',
-          time: '刚刚',
-          unread: 2
-        },
-        {
-          id: 2,
-          name: '华为官方旗舰店客服',
-          avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20customer%20service%20avatar%20man%20friendly%20portrait&image_size=square',
-          lastMsg: '好的，我们会尽快为您安排换货，请您保持电话畅通。',
-          time: '10分钟前',
-          unread: 0
-        },
-        {
-          id: 3,
-          name: '小米官方旗舰店客服',
-          avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=professional%20customer%20service%20avatar%20young%20woman%20portrait&image_size=square',
-          lastMsg: '感谢您的理解和支持，如有其他问题欢迎随时咨询。',
-          time: '1小时前',
-          unread: 0
-        },
-        {
-          id: 4,
-          name: '平台官方客服',
-          avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=official%20platform%20customer%20service%20avatar%20support%20icon&image_size=square',
-          lastMsg: '温馨提示：您有一笔订单即将超时，请及时处理。',
-          time: '昨天',
-          unread: 1
-        }
-      ]
-    }
+  computed: {
+    ...mapGetters(['chatList'])
   },
   methods: {
     onItemClick(item) {
-      this.$toast(`打开聊天：${item.name}`)
+      this.$router.push({
+        name: 'chatDetail',
+        params: { id: item.id }
+      })
     }
   }
 }
@@ -97,6 +71,9 @@ export default {
   margin-bottom 12px
   box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
   transition all 0.3s ease
+
+  &--unread
+    border-left 4px solid #667eea
 
   &:active
     transform scale(0.98)
@@ -154,4 +131,16 @@ export default {
     overflow hidden
     text-overflow ellipsis
     white-space nowrap
+
+  &__right
+    margin-left 12px
+    display flex
+    align-items center
+    justify-content center
+    min-width 24px
+    height 48px
+
+  &__arrow
+    color #c8c9cc
+    font-size 16px
 </style>

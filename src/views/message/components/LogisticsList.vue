@@ -1,9 +1,10 @@
 <template>
   <div class="logistics-list">
     <div
-      v-for="item in logisticsData"
+      v-for="item in logisticsList"
       :key="item.id"
       class="logistics-item"
+      :class="{ 'logistics-item--unread': item.unread > 0 }"
       @click="onItemClick(item)"
     >
       <div class="logistics-item__left">
@@ -18,12 +19,14 @@
       </div>
       <div class="logistics-item__right">
         <van-badge v-if="item.unread > 0" :value="item.unread" class="logistics-item__badge" />
+        <van-icon v-else name="arrow" class="logistics-item__arrow" />
       </div>
     </div>
   </div>
 </template>
 
 <script>
+import { mapGetters } from 'vuex'
 import { Icon, Badge } from 'vant'
 
 export default {
@@ -32,43 +35,8 @@ export default {
     [Icon.name]: Icon,
     [Badge.name]: Badge
   },
-  data() {
-    return {
-      logisticsData: [
-        {
-          id: 1,
-          title: '您的包裹正在派送中',
-          desc: '快递员张三正在派送，请保持电话畅通',
-          time: '2026-04-21 14:30',
-          status: 'shipping',
-          unread: 1
-        },
-        {
-          id: 2,
-          title: '您的包裹已签收',
-          desc: '包裹已被代收点签收，请及时领取',
-          time: '2026-04-20 09:15',
-          status: 'received',
-          unread: 0
-        },
-        {
-          id: 3,
-          title: '您的包裹已发货',
-          desc: '卖家已发货，物流单号：SF1234567890',
-          time: '2026-04-19 16:45',
-          status: 'sent',
-          unread: 0
-        },
-        {
-          id: 4,
-          title: '您的订单已发货',
-          desc: '您购买的iPhone 15 Pro已发货',
-          time: '2026-04-18 11:20',
-          status: 'sent',
-          unread: 0
-        }
-      ]
-    }
+  computed: {
+    ...mapGetters(['logisticsList'])
   },
   methods: {
     getIconName(status) {
@@ -90,7 +58,10 @@ export default {
       return styles[status] || styles.pending
     },
     onItemClick(item) {
-      this.$toast(`查看物流详情：${item.title}`)
+      this.$router.push({
+        name: 'logisticsDetail',
+        params: { id: item.id }
+      })
     }
   }
 }
@@ -109,6 +80,9 @@ export default {
   margin-bottom 12px
   box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
   transition all 0.3s ease
+
+  &--unread
+    border-left 4px solid #667eea
 
   &:active
     transform scale(0.98)
@@ -159,6 +133,11 @@ export default {
     align-items center
     justify-content center
     min-width 24px
+    height 48px
+
+  &__arrow
+    color #c8c9cc
+    font-size 16px
 
   &__badge
     >>>.van-badge__content
