@@ -3,10 +3,10 @@
     <van-nav-bar
       :title="chatInfo.name"
       left-arrow
-      @click-left="onClickLeft"
       class="chat-nav-bar"
+      @click-left="onClickLeft"
     />
-    <div class="chat-detail__content" ref="chatContent">
+    <div ref="chatContent" class="chat-detail__content">
       <div
         v-for="msg in messages"
         :key="msg.id"

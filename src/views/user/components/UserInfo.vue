@@ -15,17 +15,17 @@
         <div class="user-info__stat-value">12</div>
         <div class="user-info__stat-label">收藏夹</div>
       </div>
-      <div class="user-info__stat-divider"></div>
+      <div class="user-info__stat-divider" />
       <div class="user-info__stat-item">
         <div class="user-info__stat-value">8</div>
         <div class="user-info__stat-label">关注店铺</div>
       </div>
-      <div class="user-info__stat-divider"></div>
+      <div class="user-info__stat-divider" />
       <div class="user-info__stat-item">
         <div class="user-info__stat-value">56</div>
         <div class="user-info__stat-label">足迹</div>
       </div>
-      <div class="user-info__stat-divider"></div>
+      <div class="user-info__stat-divider" />
       <div class="user-info__stat-item">
         <div class="user-info__stat-value">3</div>
         <div class="user-info__stat-label">红包卡卷</div>

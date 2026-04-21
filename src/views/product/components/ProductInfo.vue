@@ -16,7 +16,7 @@
       <van-tag type="success" size="small" plain>7天无理由</van-tag>
       <van-tag type="warning" size="small" plain>极速发货</van-tag>
     </div>
-    <div class="product-info__divider"></div>
+    <div class="product-info__divider" />
     <div class="product-info__meta">
       <div class="product-info__meta-item">
         <span class="product-info__meta-label">销量</span>
