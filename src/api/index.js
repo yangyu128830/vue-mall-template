@@ -73,7 +73,7 @@ export const getCarts = () => {
 export const addCarts = (data) => {
   return new Promise(resolve => {
     setTimeout(() => {
-      resolve({ data: { ...data, id: Date.now() } })
+      resolve({ data: { ...data, id: Date.now() }})
     }, 100)
   })
 }

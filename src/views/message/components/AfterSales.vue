@@ -101,14 +101,13 @@ export default {
     min-width 0
     display flex
     flex-direction column
-    justify-content space-between
-    height 60px
+    margin-right 8px
 
   &__title
     font-size 14px
     font-weight 600
     color #333
-    margin-bottom 8px
+    margin-bottom 6px
     overflow hidden
     text-overflow ellipsis
     white-space nowrap
@@ -118,7 +117,7 @@ export default {
     font-weight 500
     padding 4px 10px
     border-radius 4px
-    margin-bottom 8px
+    margin-bottom 6px
     align-self flex-start
 
     &--pending

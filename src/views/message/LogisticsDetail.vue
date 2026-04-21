@@ -3,8 +3,8 @@
     <van-nav-bar
       title="物流详情"
       left-arrow
-      @click-left="onClickLeft"
       class="detail-nav-bar"
+      @click-left="onClickLeft"
     />
     <div class="logistics-detail__content">
       <div class="logistics-detail__header">

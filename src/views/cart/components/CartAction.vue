@@ -1,9 +1,9 @@
 <template>
   <div class="cart-action-wrapper">
-    <van-submit-bar :price="totalAmount" button-text="提交订单" @submit="handleSubmit" class="cart-action-bar">
+    <van-submit-bar :price="totalAmount" button-text="提交订单" class="cart-action-bar" @submit="handleSubmit">
       <template #left>
         <div class="cart-action__left">
-          <van-checkbox :value="checkAll" @click.prevent="handleCheckAll" class="cart-action__checkbox">
+          <van-checkbox :value="checkAll" class="cart-action__checkbox" @click.prevent="handleCheckAll">
             <span class="cart-action__checkbox-text">全选</span>
           </van-checkbox>
           <div class="cart-action__total">

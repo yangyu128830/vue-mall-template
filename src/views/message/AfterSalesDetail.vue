@@ -3,8 +3,8 @@
     <van-nav-bar
       title="售后详情"
       left-arrow
-      @click-left="onClickLeft"
       class="detail-nav-bar"
+      @click-left="onClickLeft"
     />
     <div class="after-sales-detail__content">
       <div class="after-sales-detail__header">
@@ -37,7 +37,7 @@
           <span class="after-sales-detail__info-label">申请时间</span>
           <span class="after-sales-detail__info-value">{{ detail.detail.applyTime }}</span>
         </div>
-        <div class="after-sales-detail__info-item" v-if="detail.detail.approveTime">
+        <div v-if="detail.detail.approveTime" class="after-sales-detail__info-item">
           <span class="after-sales-detail__info-label">处理时间</span>
           <span class="after-sales-detail__info-value">{{ detail.detail.approveTime }}</span>
         </div>
