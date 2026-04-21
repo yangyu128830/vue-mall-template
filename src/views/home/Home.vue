@@ -1,12 +1,8 @@
 <template>
   <van-pull-refresh v-model="isLoading" class="home" @refresh="onRefresh">
-    <!-- 搜索组件 -->
     <search-bar />
-    <!-- 轮播图组件 -->
     <banner-swipe :banners="banners" />
-    <!-- 热门分类 -->
     <hot-category :categories="categories" />
-    <!-- 商品列表 -->
     <product-list :products="products" :count="count" />
   </van-pull-refresh>
 </template>
@@ -38,7 +34,7 @@ export default {
     this.initData()
   },
   methods: {
-    async onRefresh() { // 下拉刷新
+    async onRefresh() {
       const { data, count } = await getProducts()
       this.products.splice(0, this.products.length, ...data)
       this.count = count
@@ -57,3 +53,10 @@ export default {
   }
 }
 </script>
+
+<style lang="stylus" scoped>
+.home
+  background-color #f5f5f5
+  min-height 100vh
+  padding-bottom 60px
+</style>

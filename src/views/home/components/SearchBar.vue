@@ -37,17 +37,17 @@ export default {
     this.initTags()
   },
   methods: {
-    onSearch() { // 搜索回调
+    onSearch() {
       if (!this.search) return
       this.$toast(this.search)
-      const index = this.histories.indexOf(this.search) // 判断是否有搜索历史
-      if (index !== -1) this.histories.splice(index, 1) // 有就删除以前的，并添加到搜索历史最前面
+      const index = this.histories.indexOf(this.search)
+      if (index !== -1) this.histories.splice(index, 1)
       this.histories.push(this.search)
-      setStore('history-tags', this.histories) // 存储到本地
+      setStore('history-tags', this.histories)
       this.search = ''
     },
-    initTags() { // 初始化标签
-      const tags = getStore('history-tags') // 从本地获取数据
+    initTags() {
+      const tags = getStore('history-tags')
       if (!tags) this.histories = []
       else this.histories = JSON.parse(tags)
     }
@@ -61,10 +61,50 @@ export default {
   position fixed
   top 0
   width 100%
-  height 54px
+  height 60px
+  padding 8px 16px
+  background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+  display flex
+  align-items center
+  box-sizing border-box
+  box-shadow 0 2px 12px rgba(102, 126, 234, 0.3)
+
+  >>>.van-search
+    background-color transparent
+    padding 0
+    border-radius 24px
+
+    >>>.van-search__content
+      background-color rgba(255, 255, 255, 0.95)
+      border-radius 24px
+      height 40px
+      padding 0 16px
+      box-shadow 0 2px 8px rgba(0, 0, 0, 0.1)
+      transition all 0.3s ease
+
+      &:hover
+        box-shadow 0 4px 16px rgba(0, 0, 0, 0.15)
+
+    >>>.van-search__action
+      margin-left 12px
+      font-weight 500
+
   >>>.van-overlay
-    top: 54px
+    top 60px
   >>>.van-popup
-    height: 100%
-    top: 54px
+    height 100%
+    top 60px
+
+  &__action
+    color white
+    font-size 14px
+    font-weight 600
+    padding 8px 16px
+    border-radius 20px
+    background-color rgba(255, 255, 255, 0.2)
+    transition all 0.3s ease
+
+    &:active
+      background-color rgba(255, 255, 255, 0.3)
+      transform scale(0.98)
 </style>
