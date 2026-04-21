@@ -71,6 +71,24 @@ const frameOut = [
     name: 'themes',
     meta: { auth: 0, title: '主题' },
     component: () => import('@/views/theme/Themes')
+  },
+  {
+    path: '/logistics-detail/:id',
+    name: 'logisticsDetail',
+    meta: { auth: 0, title: '物流详情' },
+    component: () => import('@/views/message/LogisticsDetail')
+  },
+  {
+    path: '/after-sales-detail/:id',
+    name: 'afterSalesDetail',
+    meta: { auth: 0, title: '售后详情' },
+    component: () => import('@/views/message/AfterSalesDetail')
+  },
+  {
+    path: '/chat-detail/:id',
+    name: 'chatDetail',
+    meta: { auth: 0, title: '客服对话' },
+    component: () => import('@/views/message/ChatDetail')
   }
 ]
 
