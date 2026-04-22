@@ -6,7 +6,11 @@ import {
   mockCartItems,
   mockProductSku,
   mockUser,
-  mockLoginData
+  mockLoginData,
+  mockDiscountCoupons,
+  mockHotProducts,
+  mockRecommendProducts,
+  mockPriceDropProducts
 } from '@/data/mock'
 
 // 获取热门分类
@@ -101,6 +105,203 @@ export const getBanners = () => {
   return new Promise(resolve => {
     setTimeout(() => {
       resolve({ data: mockBanners })
+    }, 100)
+  })
+}
+
+// 获取51提前优惠优惠券
+export const getDiscountCoupons = () => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({ data: mockDiscountCoupons })
+    }, 100)
+  })
+}
+
+// 获取热门商品
+export const getHotProducts = (params) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      let data = [...mockHotProducts]
+      
+      if (params && params.keyword) {
+        data = data.filter(item => 
+          item.name.includes(params.keyword) || 
+          item.description.includes(params.keyword)
+        )
+      }
+      
+      if (params && params.priceRange && params.priceRange !== 'all') {
+        const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
+        if (max) {
+          data = data.filter(item => item.currentPrice >= min && item.currentPrice <= max)
+        } else {
+          data = data.filter(item => item.currentPrice >= min)
+        }
+      }
+      
+      if (params && params.sortBy) {
+        switch (params.sortBy) {
+          case 'price-asc':
+            data.sort((a, b) => a.currentPrice - b.currentPrice)
+            break
+          case 'price-desc':
+            data.sort((a, b) => b.currentPrice - a.currentPrice)
+            break
+          case 'discount':
+            data.sort((a, b) => {
+              const discountA = 1 - a.currentPrice / a.originalPrice
+              const discountB = 1 - b.currentPrice / b.originalPrice
+              return discountB - discountA
+            })
+            break
+        }
+      }
+      
+      resolve({ data, count: data.length })
+    }, 100)
+  })
+}
+
+// 获取猜你喜欢商品
+export const getRecommendProducts = (params) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      let data = [...mockRecommendProducts]
+      
+      if (params && params.keyword) {
+        data = data.filter(item => 
+          item.name.includes(params.keyword) || 
+          item.description.includes(params.keyword)
+        )
+      }
+      
+      if (params && params.priceRange && params.priceRange !== 'all') {
+        const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
+        if (max) {
+          data = data.filter(item => item.currentPrice >= min && item.currentPrice <= max)
+        } else {
+          data = data.filter(item => item.currentPrice >= min)
+        }
+      }
+      
+      if (params && params.sortBy) {
+        switch (params.sortBy) {
+          case 'price-asc':
+            data.sort((a, b) => a.currentPrice - b.currentPrice)
+            break
+          case 'price-desc':
+            data.sort((a, b) => b.currentPrice - a.currentPrice)
+            break
+          case 'discount':
+            data.sort((a, b) => {
+              const discountA = 1 - a.currentPrice / a.originalPrice
+              const discountB = 1 - b.currentPrice / b.originalPrice
+              return discountB - discountA
+            })
+            break
+        }
+      }
+      
+      resolve({ data, count: data.length })
+    }, 100)
+  })
+}
+
+// 获取降价商品
+export const getPriceDropProducts = (params) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      let data = [...mockPriceDropProducts]
+      
+      if (params && params.keyword) {
+        data = data.filter(item => 
+          item.name.includes(params.keyword) || 
+          item.description.includes(params.keyword)
+        )
+      }
+      
+      if (params && params.priceRange && params.priceRange !== 'all') {
+        const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
+        if (max) {
+          data = data.filter(item => item.currentPrice >= min && item.currentPrice <= max)
+        } else {
+          data = data.filter(item => item.currentPrice >= min)
+        }
+      }
+      
+      if (params && params.sortBy) {
+        switch (params.sortBy) {
+          case 'price-asc':
+            data.sort((a, b) => a.currentPrice - b.currentPrice)
+            break
+          case 'price-desc':
+            data.sort((a, b) => b.currentPrice - a.currentPrice)
+            break
+          case 'discount':
+            data.sort((a, b) => b.priceDrop - a.priceDrop)
+            break
+        }
+      }
+      
+      resolve({ data, count: data.length })
+    }, 100)
+  })
+}
+
+// 搜索商品
+export const searchProducts = (params) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const type = params && params.type
+      let data = []
+      
+      switch (type) {
+        case 'recommend':
+          data = [...mockRecommendProducts]
+          break
+        case 'priceDrop':
+          data = [...mockPriceDropProducts]
+          break
+        default:
+          data = [...mockHotProducts, ...mockRecommendProducts]
+      }
+      
+      if (params && params.keyword) {
+        data = data.filter(item => 
+          item.name.includes(params.keyword) || 
+          item.description.includes(params.keyword)
+        )
+      }
+      
+      if (params && params.priceRange && params.priceRange !== 'all') {
+        const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
+        if (max) {
+          data = data.filter(item => item.currentPrice >= min && item.currentPrice <= max)
+        } else {
+          data = data.filter(item => item.currentPrice >= min)
+        }
+      }
+      
+      if (params && params.sortBy) {
+        switch (params.sortBy) {
+          case 'price-asc':
+            data.sort((a, b) => a.currentPrice - b.currentPrice)
+            break
+          case 'price-desc':
+            data.sort((a, b) => b.currentPrice - a.currentPrice)
+            break
+          case 'discount':
+            data.sort((a, b) => {
+              const discountA = 1 - a.currentPrice / a.originalPrice
+              const discountB = 1 - b.currentPrice / b.originalPrice
+              return discountB - discountA
+            })
+            break
+        }
+      }
+      
+      resolve({ data, count: data.length })
     }, 100)
   })
 }

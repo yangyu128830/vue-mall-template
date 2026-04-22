@@ -247,3 +247,203 @@ export const mockUser = {
 export const mockLoginData = {
   token: 'mock-test-token-12345'
 }
+
+// 模拟优惠券数据
+export const mockDiscountCoupons = [
+  {
+    id: 1,
+    name: '51狂欢节专享券',
+    amount: 50,
+    condition: 299,
+    validity: '有效期至2026-05-05',
+    claimed: false
+  },
+  {
+    id: 2,
+    name: '新人专享优惠券',
+    amount: 20,
+    condition: 99,
+    validity: '有效期至2026-05-31',
+    claimed: false
+  },
+  {
+    id: 3,
+    name: '数码产品专享券',
+    amount: 100,
+    condition: 599,
+    validity: '有效期至2026-05-10',
+    claimed: false
+  }
+]
+
+// 模拟热门商品数据
+export const mockHotProducts = [
+  {
+    id: 101,
+    name: '51特惠 限量版智能手表 运动监测 防水长续航',
+    currentPrice: 399.00,
+    originalPrice: 799.00,
+    inventory: 100,
+    sales: 2580,
+    description: '51提前购，限时特惠，立省400元',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20smartwatch%20limited%20edition%20black%20sleek%20design&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 102,
+    name: '51狂欢 无线蓝牙耳机 降噪 长续航 高清音质',
+    currentPrice: 159.00,
+    originalPrice: 399.00,
+    inventory: 200,
+    sales: 5890,
+    description: '限时抢购，立省240元',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wireless%20earbuds%20premium%20noise%20cancelling%20white%20sleek&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 103,
+    name: '51提前购 时尚女士连衣裙 气质优雅 修身显瘦',
+    currentPrice: 129.00,
+    originalPrice: 299.00,
+    inventory: 150,
+    sales: 3250,
+    description: '限时特惠，立省170元',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20women%20dress%20summer%20fashion%20pastel%20pink&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 104,
+    name: '51特惠 男士运动休闲鞋 透气网面 舒适缓震',
+    currentPrice: 199.00,
+    originalPrice: 459.00,
+    inventory: 300,
+    sales: 4120,
+    description: '限时抢购，立省260元',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mens%20sports%20sneakers%20black%20white%20athletic%20design&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  }
+]
+
+// 模拟猜你喜欢商品数据
+export const mockRecommendProducts = [
+  {
+    id: 201,
+    name: '51推荐 保湿护肤套装 补水滋润 天然植物精华',
+    currentPrice: 169.00,
+    originalPrice: 359.00,
+    inventory: 200,
+    sales: 6780,
+    description: '热销爆款，好评如潮',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=skincare%20set%20natural%20botanical%20moisturizing%20elegant%20packaging&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 202,
+    name: '51推荐 真皮单肩斜挎女包 时尚轻奢 大容量',
+    currentPrice: 299.00,
+    originalPrice: 699.00,
+    inventory: 100,
+    sales: 2340,
+    description: '品质保证，限时特惠',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20women%20fashion%20elegant%20black&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 203,
+    name: '51推荐 智能扫地机器人 自动清洁 智能规划',
+    currentPrice: 899.00,
+    originalPrice: 1599.00,
+    inventory: 50,
+    sales: 1560,
+    description: '科技改变生活，限时立减700',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=robot%20vacuum%20cleaner%20smart%20modern%20white%20sleek&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 204,
+    name: '51推荐 时尚简约男士商务衬衫 修身百搭',
+    currentPrice: 99.00,
+    originalPrice: 259.00,
+    inventory: 400,
+    sales: 8920,
+    description: '职场必备，限时特惠',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=mens%20business%20shirt%20white%20cotton%20professional%20elegant&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  }
+]
+
+// 模拟降价商品数据
+export const mockPriceDropProducts = [
+  {
+    id: 301,
+    name: '51大降价 高端智能手机 全面屏 大内存 长续航',
+    currentPrice: 1999.00,
+    originalPrice: 3299.00,
+    priceDrop: 1300,
+    inventory: 80,
+    sales: 5680,
+    description: '限时直降1300元，数量有限先到先得',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20smartphone%20full%20screen%20sleek%20modern%20design&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 302,
+    name: '51大降价 轻薄笔记本电脑 高性能 长续航',
+    currentPrice: 3499.00,
+    originalPrice: 5999.00,
+    priceDrop: 2500,
+    inventory: 30,
+    sales: 2340,
+    description: '限时直降2500元，办公娱乐两不误',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thin%20laptop%20modern%20sleek%20silver%20professional&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 303,
+    name: '51大降价 高清智能电视 4K画质 智能语音',
+    currentPrice: 2199.00,
+    originalPrice: 3999.00,
+    priceDrop: 1800,
+    inventory: 50,
+    sales: 3450,
+    description: '限时直降1800元，家庭影院必备',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smart%20tv%204k%20ultra%20hd%20modern%20thin%20bezel&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  },
+  {
+    id: 304,
+    name: '51大降价 高端数码相机 专业级 高清画质',
+    currentPrice: 4599.00,
+    originalPrice: 7999.00,
+    priceDrop: 3400,
+    inventory: 20,
+    sales: 1230,
+    description: '限时直降3400元，摄影爱好者首选',
+    merchandisePictures: [
+      { id: 1, image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dslr%20camera%20professional%20black%20lens%20premium&image_size=portrait_4_3' }
+    ],
+    detailedDescription: []
+  }
+]
