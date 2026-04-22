@@ -113,6 +113,36 @@ const frameOut = [
     name: 'personalInfo',
     meta: { auth: 1, title: '个人信息' },
     component: () => import('@/views/user/PersonalInfo')
+  },
+  {
+    path: '/favorites',
+    name: 'favorites',
+    meta: { auth: 1, title: '我的收藏' },
+    component: () => import('@/views/user/Favorites')
+  },
+  {
+    path: '/follow-shops',
+    name: 'followShops',
+    meta: { auth: 1, title: '关注店铺' },
+    component: () => import('@/views/user/FollowShops')
+  },
+  {
+    path: '/footprints',
+    name: 'footprints',
+    meta: { auth: 1, title: '浏览足迹' },
+    component: () => import('@/views/user/Footprints')
+  },
+  {
+    path: '/coupons',
+    name: 'coupons',
+    meta: { auth: 1, title: '红包卡卷' },
+    component: () => import('@/views/user/Coupons')
+  },
+  {
+    path: '/member-center',
+    name: 'memberCenter',
+    meta: { auth: 1, title: '会员中心' },
+    component: () => import('@/views/user/MemberCenter')
   }
 ]
 
