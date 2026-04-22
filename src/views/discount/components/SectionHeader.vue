@@ -50,7 +50,7 @@ export default {
     transform translateY(-50%)
     width 4px
     height 16px
-    background linear-gradient(180deg, #ff6b6b 0%, #ffa500 100%)
+    background linear-gradient(180deg, #667eea 0%, #764ba2 100%)
     border-radius 2px
 
 .section-more
