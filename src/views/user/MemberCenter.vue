@@ -2,7 +2,6 @@
   <div class="member-center">
     <div class="member-content">
       <div class="member-header">
-        <div class="member-header__bg" />
         <div class="member-header__info">
           <div class="member-header__avatar">
             <van-image round :src="userAvatar" />
@@ -202,28 +201,23 @@ export default {
 
 .member-header
   position relative
+  background linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)
   padding 20px 16px
   padding-bottom 0
   overflow hidden
+  border-radius 0 0 24px 24px
+  box-shadow 0 8px 24px rgba(102, 126, 234, 0.25)
+  transition all 0.3s ease
 
-  &__bg
+  &:before
+    content ''
     position absolute
-    top 0
-    left 0
-    right 0
-    bottom 0
-    background linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%)
-    z-index -1
-
-    &:before
-      content ''
-      position absolute
-      bottom -50px
-      left -50%
-      width 200%
-      height 100px
-      border-radius 50%
-      background #f5f5f5
+    bottom -50px
+    left -50%
+    width 200%
+    height 100px
+    border-radius 50%
+    background #f5f5f5
 
   &__info
     display flex
