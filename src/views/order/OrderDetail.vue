@@ -355,6 +355,7 @@ export default {
   background-color #f5f5f5
   min-height 100vh
   padding-bottom 80px
+  animation fadeIn 0.5s ease-out
 
 .order-detail__nav-bar
   background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
@@ -363,6 +364,8 @@ export default {
   left 0
   right 0
   z-index 100
+  cursor pointer
+  transition all 0.3s ease
 
   >>>.van-nav-bar__title
     color white
@@ -373,6 +376,10 @@ export default {
 
   >>>.van-icon-arrow-left
     color white
+    transition transform 0.2s ease
+
+  >>>.van-nav-bar__left:active .van-icon-arrow-left
+    transform translateX(-2px)
 
 .order-detail__content
   padding 12px
@@ -382,10 +389,32 @@ export default {
   display flex
   align-items center
   background white
-  border-radius 12px
-  padding 20px 16px
+  border-radius 16px
+  padding 24px 20px
   margin-bottom 12px
-  box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
+  box-shadow 0 4px 20px rgba(0, 0, 0, 0.08)
+  transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+  position relative
+  overflow hidden
+  animation slideUp 0.6s ease-out
+
+  &:before
+    content ''
+    position absolute
+    top 0
+    left 0
+    right 0
+    bottom 0
+    background linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.2), transparent)
+    transform translateX(-100%)
+    transition transform 0.6s ease
+
+  &:hover:before
+    transform translateX(100%)
+
+  &:hover
+    transform translateY(-2px)
+    box-shadow 0 8px 30px rgba(102, 126, 234, 0.25)
 
   &--pending
     background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
@@ -406,87 +435,165 @@ export default {
     background linear-gradient(135deg, #999 0%, #bfbfbf 100%)
 
 .order-detail__status-icon
-  font-size 36px
+  font-size 44px
   color white
-  margin-right 16px
+  margin-right 20px
+  transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+  animation pulse 2s ease-in-out infinite
+
+  .order-detail__status-card:hover &
+    transform scale(1.15) rotate(5deg)
 
 .order-detail__status-info
   flex 1
 
 .order-detail__status-text
-  font-size 18px
+  font-size 20px
   font-weight 700
   color white
-  margin-bottom 4px
+  margin-bottom 6px
+  text-shadow 0 2px 4px rgba(0, 0, 0, 0.1)
 
 .order-detail__status-desc
-  font-size 13px
-  color rgba(255, 255, 255, 0.85)
+  font-size 14px
+  color rgba(255, 255, 255, 0.9)
+  font-weight 500
 
 .order-detail__card
   background white
-  border-radius 12px
+  border-radius 16px
   margin-bottom 12px
   box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
   padding 0 16px
+  transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+  animation slideUp 0.6s ease-out
+
+  &:hover
+    transform translateY(-2px)
+    box-shadow 0 6px 20px rgba(102, 126, 234, 0.15)
+
+  &:nth-child(2)
+    animation-delay 0.1s
+
+  &:nth-child(3)
+    animation-delay 0.2s
+
+  &:nth-child(4)
+    animation-delay 0.3s
+
+  &:nth-child(5)
+    animation-delay 0.4s
+
+  &:nth-child(6)
+    animation-delay 0.5s
+
+  &:nth-child(7)
+    animation-delay 0.6s
 
 .order-detail__card-header
   display flex
   align-items center
-  padding 14px 0
+  padding 16px 0
   border-bottom 1px solid #f5f5f5
+  transition background 0.2s ease
 
 .order-detail__card-icon
-  font-size 18px
+  font-size 20px
   color #667eea
-  margin-right 8px
+  margin-right 10px
+  transition transform 0.3s ease
+
+  .order-detail__card:hover &
+    transform scale(1.1)
 
 .order-detail__card-title
   font-size 15px
   font-weight 600
   color #333
+  transition color 0.3s ease
+
+  .order-detail__card:hover &
+    color #667eea
 
 .order-detail__address
-  padding 14px 0
+  padding 16px 0
 
 .order-detail__address-top
   display flex
   align-items center
-  margin-bottom 8px
+  margin-bottom 10px
 
 .order-detail__address-name
-  font-size 15px
-  font-weight 600
+  font-size 16px
+  font-weight 700
   color #333
-  margin-right 12px
+  margin-right 14px
 
 .order-detail__address-phone
   font-size 14px
   color #666
+  transition color 0.3s ease
+
+  .order-detail__card:hover &
+    color #667eea
 
 .order-detail__address-detail
   font-size 14px
   color #666
   line-height 1.6
+  padding-left 28px
+  position relative
+
+  &:before
+    content ''
+    position absolute
+    left 0
+    top 6px
+    width 4px
+    height 4px
+    background #667eea
+    border-radius 50%
 
 .order-detail__items
   padding 12px 0
 
 .order-item
   display flex
-  padding 8px 0
+  padding 12px 0
   border-bottom 1px solid #f5f5f5
+  transition all 0.3s ease
+  cursor pointer
+  border-radius 8px
+
+  &:hover
+    background rgba(102, 126, 234, 0.03)
+    margin 0 -8px
+    padding 12px 8px
+
+    .order-item__image
+      transform scale(1.05)
+      box-shadow 0 6px 20px rgba(0, 0, 0, 0.12)
+
+    .order-item__name
+      color #667eea
+
+    .order-item__price
+      transform scale(1.1)
+
+  &:active
+    transform scale(0.995)
 
   &--last
     border-bottom none
 
 .order-item__image
-  width 80px
-  height 80px
-  border-radius 8px
+  width 85px
+  height 85px
+  border-radius 10px
   object-fit cover
-  margin-right 12px
+  margin-right 14px
   background #f5f5f5
+  transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
 
 .order-item__info
   flex 1
@@ -504,31 +611,40 @@ export default {
   display -webkit-box
   -webkit-line-clamp 2
   -webkit-box-orient vertical
+  transition color 0.3s ease
 
 .order-item__sku
   font-size 12px
   color #999
-  margin-top 4px
+  margin-top 6px
   background #f5f5f5
-  padding 2px 8px
-  border-radius 4px
+  padding 3px 10px
+  border-radius 6px
   display inline-block
   align-self flex-start
+  transition all 0.3s ease
+
+  .order-item:hover &
+    background rgba(102, 126, 234, 0.1)
+    color #667eea
 
 .order-item__price-row
   display flex
   justify-content space-between
   align-items center
-  margin-top 8px
+  margin-top 10px
 
 .order-item__price
-  font-size 15px
+  font-size 16px
   font-weight 700
   color #ff4d4f
+  transition all 0.3s ease
+  position relative
 
 .order-item__quantity
   font-size 13px
   color #999
+  transition color 0.3s ease
 
 .order-detail__info-list
   padding 14px 0
@@ -537,21 +653,37 @@ export default {
   display flex
   justify-content space-between
   align-items center
-  padding 10px 0
+  padding 12px 0
   border-bottom 1px solid #f5f5f5
+  transition all 0.2s ease
+  cursor pointer
+
+  &:hover
+    background rgba(102, 126, 234, 0.02)
+    margin 0 -16px
+    padding 12px 16px
+
+    .order-detail__info-value
+      color #667eea
+      transform translateX(2px)
 
   &:last-child
     border-bottom none
 
   &--total
-    padding-top 12px
+    padding-top 16px
     margin-top 8px
     border-top 1px dashed #e8e8e8
     border-bottom none
+    background linear-gradient(90deg, rgba(255, 77, 79, 0.02), transparent)
+
+    &:hover
+      background rgba(255, 77, 79, 0.05)
 
 .order-detail__info-label
   font-size 14px
   color #666
+  font-weight 500
 
 .order-detail__info-value
   font-size 14px
@@ -560,13 +692,21 @@ export default {
   overflow hidden
   text-overflow ellipsis
   white-space nowrap
+  transition all 0.3s ease
 
 .order-detail__price
   font-weight 700
   color #ff4d4f
+  font-size 16px
+  transform scale(1)
+  transition all 0.3s ease
+
+  .order-detail__info-item:hover &
+    transform scale(1.1)
 
 .order-detail__discount
   color #52c41a
+  font-weight 600
 
 .order-detail__steps
   padding 16px 0
@@ -574,13 +714,15 @@ export default {
 
 .order-detail__step-content
   text-align left
-  padding 8px 0
+  padding 10px 0
+  transition all 0.3s ease
 
 .order-detail__step-status
   font-size 14px
   font-weight 600
   color #333
-  margin-bottom 4px
+  margin-bottom 6px
+  transition color 0.3s ease
 
 .order-detail__step-time
   font-size 12px
@@ -590,6 +732,7 @@ export default {
 .order-detail__step-desc
   font-size 13px
   color #666
+  line-height 1.5
 
 .order-detail__footer
   position fixed
@@ -599,22 +742,99 @@ export default {
   background white
   padding 12px 16px
   padding-bottom 20px
-  box-shadow 0 -2px 12px rgba(0, 0, 0, 0.04)
+  box-shadow 0 -4px 20px rgba(0, 0, 0, 0.06)
   display flex
+  animation slideUp 0.6s ease-out
 
 .order-detail__btn
   flex 1
   margin-left 12px
+  overflow hidden
+  position relative
+  transform translateZ(0)
 
   &:first-child
     margin-left 0
 
+  >>>.van-button
+    border-radius 20px
+    font-weight 600
+    font-size 15px
+    height 44px
+    transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+
+  >>>.van-button:hover
+    transform translateY(-2px)
+
+  >>>.van-button:active
+    transform translateY(-1px)
+
   >>>.van-button--default
     color #666
-    border-color #ddd
+    border-color #e8e8e8
+    background #fafafa
+
+    &:hover
+      color #333
+      border-color #667eea
+      background rgba(102, 126, 234, 0.05)
+      box-shadow 0 4px 12px rgba(102, 126, 234, 0.2)
+
+    &:active
+      transform scale(0.98)
+      box-shadow 0 2px 6px rgba(102, 126, 234, 0.15)
 
 .order-detail__btn--primary
   >>>.van-button--primary
     background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
     border none
+    position relative
+    overflow hidden
+    box-shadow 0 4px 15px rgba(102, 126, 234, 0.3)
+
+    &:before
+      content ''
+      position absolute
+      top 0
+      left -100%
+      width 100%
+      height 100%
+      background linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent)
+      transition left 0.5s ease
+
+    &:hover
+      box-shadow 0 6px 20px rgba(102, 126, 234, 0.4)
+
+      &:before
+        left 100%
+
+    &:active
+      transform scale(0.98)
+      box-shadow 0 3px 10px rgba(102, 126, 234, 0.35)
+
+@keyframes fadeIn
+  0%
+    opacity 0
+
+  100%
+    opacity 1
+
+@keyframes slideUp
+  0%
+    opacity 0
+    transform translateY(20px)
+
+  100%
+    opacity 1
+    transform translateY(0)
+
+@keyframes pulse
+  0%
+    transform scale(1)
+
+  50%
+    transform scale(1.05)
+
+  100%
+    transform scale(1)
 </style>
