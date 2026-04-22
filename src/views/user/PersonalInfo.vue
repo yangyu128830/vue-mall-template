@@ -6,7 +6,7 @@
       left-arrow
       @click-left="onClickLeft"
     />
-    
+
     <div class="info-content">
       <div class="avatar-section">
         <div class="avatar-label">头像</div>
@@ -59,14 +59,14 @@
       </van-cell-group>
 
       <div class="save-btn-wrapper">
-        <van-button type="primary" block round @click="saveInfo" :loading="saving">
+        <van-button type="primary" block round :loading="saving" @click="saveInfo">
           保存修改
         </van-button>
       </div>
     </div>
 
     <van-popup
-      v-model:show="showAvatarPreview"
+      v-model="showAvatarPreview"
       round
       position="bottom"
       :style="{ height: '60%' }"
@@ -87,7 +87,7 @@
       </div>
     </van-popup>
 
-    <van-popup v-model:show="showNameEdit" round position="bottom">
+    <van-popup v-model="showNameEdit" round position="bottom">
       <div class="edit-popup">
         <div class="edit-header">
           <span @click="showNameEdit = false">取消</span>
@@ -105,7 +105,7 @@
       </div>
     </van-popup>
 
-    <van-popup v-model:show="showPhoneEdit" round position="bottom">
+    <van-popup v-model="showPhoneEdit" round position="bottom">
       <div class="edit-popup">
         <div class="edit-header">
           <span @click="showPhoneEdit = false">取消</span>
@@ -123,7 +123,7 @@
       </div>
     </van-popup>
 
-    <van-popup v-model:show="showEmailEdit" round position="bottom">
+    <van-popup v-model="showEmailEdit" round position="bottom">
       <div class="edit-popup">
         <div class="edit-header">
           <span @click="showEmailEdit = false">取消</span>
@@ -140,7 +140,7 @@
       </div>
     </van-popup>
 
-    <van-popup v-model:show="showBioEdit" round position="bottom">
+    <van-popup v-model="showBioEdit" round position="bottom">
       <div class="edit-popup bio-popup">
         <div class="edit-header">
           <span @click="showBioEdit = false">取消</span>
@@ -161,7 +161,7 @@
     </van-popup>
 
     <van-popup
-      v-model:show="showGenderPicker"
+      v-model="showGenderPicker"
       round
       position="bottom"
     >
@@ -174,7 +174,7 @@
     </van-popup>
 
     <van-popup
-      v-model:show="showDatePicker"
+      v-model="showDatePicker"
       round
       position="bottom"
     >
@@ -188,12 +188,12 @@
     </van-popup>
 
     <input
-      type="file"
       ref="fileInput"
+      type="file"
       accept="image/*"
       style="display: none"
       @change="handleFileChange"
-    />
+    >
   </div>
 </template>
 
@@ -254,6 +254,28 @@ export default {
       return genderMap[this.editForm.gender] || '保密'
     }
   },
+  watch: {
+    showNameEdit(val) {
+      if (val) {
+        this.tempName = this.editForm.name
+      }
+    },
+    showPhoneEdit(val) {
+      if (val) {
+        this.tempPhone = this.editForm.phone
+      }
+    },
+    showEmailEdit(val) {
+      if (val) {
+        this.tempEmail = this.editForm.email
+      }
+    },
+    showBioEdit(val) {
+      if (val) {
+        this.tempBio = this.editForm.bio
+      }
+    }
+  },
   created() {
     this.initForm()
   },
@@ -288,7 +310,7 @@ export default {
       }
 
       const reader = new FileReader()
-      reader.onload = async (event) => {
+      reader.onload = async(event) => {
         const avatarUrl = event.target.result
         try {
           await this.updateAvatar(avatarUrl)
@@ -357,28 +379,6 @@ export default {
         Toast('保存失败')
       } finally {
         this.saving = false
-      }
-    }
-  },
-  watch: {
-    showNameEdit(val) {
-      if (val) {
-        this.tempName = this.editForm.name
-      }
-    },
-    showPhoneEdit(val) {
-      if (val) {
-        this.tempPhone = this.editForm.phone
-      }
-    },
-    showEmailEdit(val) {
-      if (val) {
-        this.tempEmail = this.editForm.email
-      }
-    },
-    showBioEdit(val) {
-      if (val) {
-        this.tempBio = this.editForm.bio
       }
     }
   }

@@ -16,8 +16,8 @@
       <div class="filter-row">
         <div class="filter-label">分类:</div>
         <div class="filter-options">
-          <div 
-            v-for="category in categories" 
+          <div
+            v-for="category in categories"
             :key="category.value"
             :class="['filter-option', { active: localFilters.category === category.value }]"
             @click="selectCategory(category.value)"
@@ -29,8 +29,8 @@
       <div class="filter-row">
         <div class="filter-label">价格:</div>
         <div class="filter-options">
-          <div 
-            v-for="price in priceRanges" 
+          <div
+            v-for="price in priceRanges"
             :key="price.value"
             :class="['filter-option', { active: localFilters.priceRange === price.value }]"
             @click="selectPriceRange(price.value)"
@@ -42,8 +42,8 @@
       <div class="filter-row">
         <div class="filter-label">排序:</div>
         <div class="filter-options">
-          <div 
-            v-for="sort in sortOptions" 
+          <div
+            v-for="sort in sortOptions"
             :key="sort.value"
             :class="['filter-option', { active: localFilters.sortBy === sort.value }]"
             @click="selectSortBy(sort.value)"
