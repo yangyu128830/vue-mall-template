@@ -447,3 +447,388 @@ export const mockPriceDropProducts = [
     detailedDescription: []
   }
 ]
+
+// 模拟订单数据
+export const mockOrders = [
+  {
+    id: 1,
+    orderNo: 'DD202604220001',
+    status: 'pending',
+    statusText: '待付款',
+    createTime: '2026-04-22 10:30',
+    payDeadline: '2026-04-22 12:30',
+    totalAmount: 258.00,
+    freight: 0.00,
+    discountAmount: 50.00,
+    payAmount: 208.00,
+    items: [
+      {
+        id: 101,
+        name: '时尚简约男士商务衬衫',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20men%20business%20shirt%20white%20cotton%20professional%20look&image_size=square',
+        sku: '颜色:白色 尺码:L',
+        price: 129.00,
+        quantity: 2
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    }
+  },
+  {
+    id: 2,
+    orderNo: 'DD202604210002',
+    status: 'pending',
+    statusText: '待付款',
+    createTime: '2026-04-21 15:20',
+    payDeadline: '2026-04-21 17:20',
+    totalAmount: 599.00,
+    freight: 0.00,
+    discountAmount: 0.00,
+    payAmount: 599.00,
+    items: [
+      {
+        id: 102,
+        name: '智能手表 多功能运动监测 防水长续航',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smartwatch%20modern%20design%20fitness%20tracker%20black&image_size=square',
+        sku: '颜色:黑色',
+        price: 599.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    }
+  },
+  {
+    id: 3,
+    orderNo: 'DD202604200003',
+    status: 'paid',
+    statusText: '待发货',
+    createTime: '2026-04-20 09:15',
+    payTime: '2026-04-20 09:20',
+    totalAmount: 458.00,
+    freight: 10.00,
+    discountAmount: 0.00,
+    payAmount: 468.00,
+    items: [
+      {
+        id: 103,
+        name: '运动休闲鞋 透气网面 男女同款跑步鞋',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20sports%20sneakers%20white%20athletic%20shoes%20design&image_size=square',
+        sku: '颜色:黑白 尺码:42',
+        price: 259.00,
+        quantity: 1
+      },
+      {
+        id: 104,
+        name: '保湿护肤套装 补水滋润 天然植物精华',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=skincare%20set%20natural%20plant%20based%20moisturizing%20products&image_size=square',
+        sku: '规格:补水滋润款',
+        price: 199.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    }
+  },
+  {
+    id: 4,
+    orderNo: 'DD202604190004',
+    status: 'shipped',
+    statusText: '待收货',
+    createTime: '2026-04-19 14:30',
+    payTime: '2026-04-19 14:35',
+    shipTime: '2026-04-19 16:00',
+    totalAmount: 369.00,
+    freight: 0.00,
+    discountAmount: 50.00,
+    payAmount: 319.00,
+    items: [
+      {
+        id: 105,
+        name: '真皮单肩斜挎女包 时尚轻奢大容量手提包',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20women%20fashion%20elegant%20design&image_size=square',
+        sku: '颜色:黑色',
+        price: 369.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    },
+    logistics: {
+      company: '顺丰速运',
+      no: 'SF1234567890123',
+      status: '运输中',
+      steps: [
+        {
+          time: '2026-04-21 14:30',
+          status: '派送中',
+          desc: '快递员张三正在派送，请保持电话畅通'
+        },
+        {
+          time: '2026-04-21 09:15',
+          status: '已到达',
+          desc: '包裹已到达本地配送站'
+        },
+        {
+          time: '2026-04-20 18:30',
+          status: '运输中',
+          desc: '包裹正在运输途中'
+        },
+        {
+          time: '2026-04-19 16:00',
+          status: '已发货',
+          desc: '卖家已发货'
+        }
+      ]
+    }
+  },
+  {
+    id: 5,
+    orderNo: 'DD202604180005',
+    status: 'shipped',
+    statusText: '待收货',
+    createTime: '2026-04-18 10:00',
+    payTime: '2026-04-18 10:05',
+    shipTime: '2026-04-18 11:30',
+    totalAmount: 199.00,
+    freight: 0.00,
+    discountAmount: 0.00,
+    payAmount: 199.00,
+    items: [
+      {
+        id: 106,
+        name: '韩版潮流女士连衣裙 气质优雅修身显瘦中长款',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20women%20dress%20korean%20fashion%20pastel%20color&image_size=square',
+        sku: '颜色:粉色 尺码:M',
+        price: 199.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    },
+    logistics: {
+      company: '中通快递',
+      no: 'ZT9876543210987',
+      status: '运输中',
+      steps: [
+        {
+          time: '2026-04-20 15:00',
+          status: '运输中',
+          desc: '包裹正在运输途中'
+        },
+        {
+          time: '2026-04-18 11:30',
+          status: '已发货',
+          desc: '卖家已发货'
+        }
+      ]
+    }
+  },
+  {
+    id: 6,
+    orderNo: 'DD202604150006',
+    status: 'completed',
+    statusText: '已完成',
+    createTime: '2026-04-15 16:45',
+    payTime: '2026-04-15 16:50',
+    shipTime: '2026-04-15 18:00',
+    receiveTime: '2026-04-17 10:30',
+    completeTime: '2026-04-17 10:30',
+    totalAmount: 259.00,
+    freight: 0.00,
+    discountAmount: 0.00,
+    payAmount: 259.00,
+    items: [
+      {
+        id: 107,
+        name: '运动休闲鞋 透气网面 男女同款跑步鞋',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20sports%20sneakers%20white%20athletic%20shoes%20design&image_size=square',
+        sku: '颜色:黑白 尺码:41',
+        price: 259.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    },
+    logistics: {
+      company: '顺丰速运',
+      no: 'SF1234567890124',
+      status: '已签收',
+      steps: [
+        {
+          time: '2026-04-17 10:30',
+          status: '已签收',
+          desc: '包裹已被签收'
+        },
+        {
+          time: '2026-04-17 09:00',
+          status: '派送中',
+          desc: '快递员正在派送'
+        },
+        {
+          time: '2026-04-16 18:00',
+          status: '已到达',
+          desc: '包裹已到达本地配送站'
+        },
+        {
+          time: '2026-04-15 18:00',
+          status: '已发货',
+          desc: '卖家已发货'
+        }
+      ]
+    }
+  },
+  {
+    id: 7,
+    orderNo: 'DD202604120007',
+    status: 'completed',
+    statusText: '已完成',
+    createTime: '2026-04-12 11:20',
+    payTime: '2026-04-12 11:25',
+    shipTime: '2026-04-12 14:00',
+    receiveTime: '2026-04-14 15:00',
+    completeTime: '2026-04-14 15:00',
+    totalAmount: 129.00,
+    freight: 0.00,
+    discountAmount: 0.00,
+    payAmount: 129.00,
+    items: [
+      {
+        id: 108,
+        name: '时尚简约男士商务衬衫 2024春季新款修身百搭',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20men%20business%20shirt%20white%20cotton%20professional%20look&image_size=square',
+        sku: '颜色:白色 尺码:XL',
+        price: 129.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    },
+    logistics: {
+      company: '圆通快递',
+      no: 'YT9876543210123',
+      status: '已签收',
+      steps: [
+        {
+          time: '2026-04-14 15:00',
+          status: '已签收',
+          desc: '包裹已被签收'
+        },
+        {
+          time: '2026-04-14 08:00',
+          status: '派送中',
+          desc: '快递员正在派送'
+        },
+        {
+          time: '2026-04-13 18:00',
+          status: '已到达',
+          desc: '包裹已到达本地配送站'
+        },
+        {
+          time: '2026-04-12 14:00',
+          status: '已发货',
+          desc: '卖家已发货'
+        }
+      ]
+    }
+  },
+  {
+    id: 8,
+    orderNo: 'DD202604080008',
+    status: 'aftersale',
+    statusText: '售后中',
+    createTime: '2026-04-08 09:30',
+    payTime: '2026-04-08 09:35',
+    shipTime: '2026-04-08 11:00',
+    receiveTime: '2026-04-10 14:00',
+    totalAmount: 599.00,
+    freight: 0.00,
+    discountAmount: 0.00,
+    payAmount: 599.00,
+    items: [
+      {
+        id: 109,
+        name: '智能手表 多功能运动监测 防水长续航',
+        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smartwatch%20modern%20design%20fitness%20tracker%20black&image_size=square',
+        sku: '颜色:银色',
+        price: 599.00,
+        quantity: 1
+      }
+    ],
+    address: {
+      name: '张三',
+      phone: '13888888888',
+      province: '广东省',
+      city: '深圳市',
+      district: '南山区',
+      detail: '科技园南区A栋1001室'
+    },
+    aftersale: {
+      type: '退货退款',
+      reason: '商品质量问题',
+      desc: '手表电池续航不如预期，使用1天就没电了',
+      status: 'reviewing',
+      statusText: '审核中',
+      applyTime: '2026-04-15 10:00',
+      amount: 599.00,
+      steps: [
+        {
+          time: '2026-04-15 10:00',
+          status: '已提交',
+          desc: '您已提交售后申请，请等待审核'
+        }
+      ]
+    }
+  }
+]
+
+// 订单状态统计
+export const mockOrderStats = {
+  pending: 2,
+  paid: 1,
+  shipped: 2,
+  completed: 2,
+  aftersale: 1
+}

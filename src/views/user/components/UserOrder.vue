@@ -2,39 +2,40 @@
   <div class="user-order-wrapper">
     <div class="user-order__header">
       <span class="user-order__title">我的订单</span>
-      <span class="user-order__all">查看全部 ></span>
+      <span class="user-order__all" @click="goToOrderList('all')">查看全部 ></span>
     </div>
     <van-grid :column-num="5" class="user-order__grid" :border="false">
-      <van-grid-item class="user-order__item">
+      <van-grid-item class="user-order__item" @click="goToOrderList('pending')">
         <div class="user-order__icon-wrapper">
           <van-icon name="balance-pay" size="24" class="user-order__icon" />
-          <van-badge :value="2" class="user-order__badge" />
+          <van-badge v-if="orderStats.pending > 0" :value="orderStats.pending" class="user-order__badge" />
         </div>
         <span class="user-order__text">待付款</span>
       </van-grid-item>
-      <van-grid-item class="user-order__item">
+      <van-grid-item class="user-order__item" @click="goToOrderList('paid')">
         <div class="user-order__icon-wrapper">
           <van-icon name="todo-list" size="24" class="user-order__icon" />
-          <van-badge :value="3" class="user-order__badge" />
+          <van-badge v-if="orderStats.paid > 0" :value="orderStats.paid" class="user-order__badge" />
         </div>
         <span class="user-order__text">待发货</span>
       </van-grid-item>
-      <van-grid-item class="user-order__item">
+      <van-grid-item class="user-order__item" @click="goToOrderList('shipped')">
         <div class="user-order__icon-wrapper">
           <van-icon name="gift" size="24" class="user-order__icon" />
-          <van-badge :value="1" class="user-order__badge" />
+          <van-badge v-if="orderStats.shipped > 0" :value="orderStats.shipped" class="user-order__badge" />
         </div>
         <span class="user-order__text">待收货</span>
       </van-grid-item>
-      <van-grid-item class="user-order__item">
+      <van-grid-item class="user-order__item" @click="goToOrderList('completed')">
         <div class="user-order__icon-wrapper">
           <van-icon name="comment" size="24" class="user-order__icon" />
         </div>
         <span class="user-order__text">评价</span>
       </van-grid-item>
-      <van-grid-item class="user-order__item">
+      <van-grid-item class="user-order__item" @click="goToOrderList('aftersale')">
         <div class="user-order__icon-wrapper">
           <van-icon name="service" size="24" class="user-order__icon" />
+          <van-badge v-if="orderStats.aftersale > 0" :value="orderStats.aftersale" class="user-order__badge" />
         </div>
         <span class="user-order__text">售后</span>
       </van-grid-item>
@@ -43,13 +44,33 @@
 </template>
 
 <script>
+import { mapGetters, mapActions } from 'vuex'
 import { Grid, GridItem, Icon, Badge } from 'vant'
+
 export default {
   components: {
     [Grid.name]: Grid,
     [GridItem.name]: GridItem,
     [Icon.name]: Icon,
     [Badge.name]: Badge
+  },
+  computed: {
+    ...mapGetters(['orderStats'])
+  },
+  created() {
+    this.initOrderStats()
+  },
+  methods: {
+    ...mapActions('order', ['initMockOrders']),
+    initOrderStats() {
+      this.initMockOrders()
+    },
+    goToOrderList(status) {
+      this.$router.push({
+        name: 'orderList',
+        query: { status }
+      })
+    }
   }
 }
 </script>
@@ -91,6 +112,10 @@ export default {
     font-size 12px
     color #999
     font-weight 500
+    transition color 0.2s ease
+
+    &:active
+      color #667eea
 
   &__grid
     >>>.van-grid-item__content

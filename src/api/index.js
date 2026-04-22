@@ -10,7 +10,9 @@ import {
   mockDiscountCoupons,
   mockHotProducts,
   mockRecommendProducts,
-  mockPriceDropProducts
+  mockPriceDropProducts,
+  mockOrders,
+  mockOrderStats
 } from '@/data/mock'
 
 // 获取热门分类
@@ -302,6 +304,104 @@ export const searchProducts = (params) => {
       }
       
       resolve({ data, count: data.length })
+    }, 100)
+  })
+}
+
+// 获取订单列表
+export const getOrders = (params) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      let data = [...mockOrders]
+      
+      if (params && params.status && params.status !== 'all') {
+        data = data.filter(item => item.status === params.status)
+      }
+      
+      const page = (params && params.page) || 1
+      const pageSize = 10
+      const start = (page - 1) * pageSize
+      const end = start + pageSize
+      const pageData = data.slice(start, end)
+      
+      resolve({ data: pageData, count: data.length })
+    }, 100)
+  })
+}
+
+// 获取订单详情
+export const getOrderById = (id) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const order = mockOrders.find(p => p.id === parseInt(id)) || mockOrders[0]
+      resolve({ data: order })
+    }, 100)
+  })
+}
+
+// 获取订单状态统计
+export const getOrderStats = () => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      resolve({ data: mockOrderStats })
+    }, 100)
+  })
+}
+
+// 取消订单
+export const cancelOrder = (id) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const order = mockOrders.find(p => p.id === parseInt(id))
+      if (order) {
+        order.status = 'cancelled'
+        order.statusText = '已取消'
+      }
+      resolve({ success: true, message: '订单已取消' })
+    }, 100)
+  })
+}
+
+// 支付订单
+export const payOrder = (id) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const order = mockOrders.find(p => p.id === parseInt(id))
+      if (order) {
+        order.status = 'paid'
+        order.statusText = '待发货'
+        order.payTime = new Date().toLocaleString()
+      }
+      resolve({ success: true, message: '支付成功' })
+    }, 100)
+  })
+}
+
+// 确认收货
+export const confirmReceive = (id) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const order = mockOrders.find(p => p.id === parseInt(id))
+      if (order) {
+        order.status = 'completed'
+        order.statusText = '已完成'
+        order.receiveTime = new Date().toLocaleString()
+        order.completeTime = new Date().toLocaleString()
+      }
+      resolve({ success: true, message: '确认收货成功' })
+    }, 100)
+  })
+}
+
+// 删除订单
+export const deleteOrder = (id) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const index = mockOrders.findIndex(p => p.id === parseInt(id))
+      if (index > -1) {
+        mockOrders.splice(index, 1)
+      }
+      resolve({ success: true, message: '订单已删除' })
     }, 100)
   })
 }

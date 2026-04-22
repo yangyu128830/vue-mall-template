@@ -95,6 +95,18 @@ const frameOut = [
     name: 'chatDetail',
     meta: { auth: 0, title: '客服对话' },
     component: () => import('@/views/message/ChatDetail')
+  },
+  {
+    path: '/order-list',
+    name: 'orderList',
+    meta: { auth: 1, title: '我的订单' },
+    component: () => import('@/views/order/OrderList')
+  },
+  {
+    path: '/order-detail/:id',
+    name: 'orderDetail',
+    meta: { auth: 1, title: '订单详情' },
+    component: () => import('@/views/order/OrderDetail')
   }
 ]
 

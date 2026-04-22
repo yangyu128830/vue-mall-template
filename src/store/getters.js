@@ -25,6 +25,10 @@ const getters = {
   },
   chatUnread: state => {
     return state.message.chatList.reduce((sum, item) => sum + item.unread, 0)
-  }
+  },
+  orders: state => state.order.orders,
+  currentOrder: state => state.order.currentOrder,
+  orderStats: state => state.order.orderStats,
+  orderTotal: state => state.order.total
 }
 export default getters
