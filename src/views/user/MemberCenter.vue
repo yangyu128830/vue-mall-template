@@ -1,12 +1,5 @@
 <template>
   <div class="member-center">
-    <van-nav-bar
-      title="会员中心"
-      left-text="返回"
-      left-arrow
-      @click-left="onClickLeft"
-    />
-
     <div class="member-content">
       <div class="member-header">
         <div class="member-header__bg" />
@@ -130,12 +123,11 @@
 
 <script>
 import { mapState } from 'vuex'
-import { NavBar, Image, Icon, Progress, Grid, GridItem, CellGroup, Cell, Toast } from 'vant'
+import { Image, Icon, Progress, Grid, GridItem, CellGroup, Cell, Toast } from 'vant'
 
 export default {
   name: 'MemberCenter',
   components: {
-    [NavBar.name]: NavBar,
     [Image.name]: Image,
     [Icon.name]: Icon,
     [Progress.name]: Progress,
@@ -174,9 +166,6 @@ export default {
     }
   },
   methods: {
-    onClickLeft() {
-      this.$router.back()
-    },
     upgrade() {
       Toast('升级会员功能开发中...')
     },

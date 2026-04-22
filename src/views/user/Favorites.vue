@@ -1,12 +1,5 @@
 <template>
   <div class="favorites">
-    <van-nav-bar
-      title="我的收藏"
-      left-text="返回"
-      left-arrow
-      @click-left="onClickLeft"
-    />
-
     <div class="favorites-content">
       <van-empty v-if="favorites.length === 0" description="暂无收藏商品" />
       <div v-else class="favorites-list">
@@ -42,13 +35,12 @@
 </template>
 
 <script>
-import { NavBar, Empty, Image, Icon, Toast } from 'vant'
+import { Empty, Image, Icon, Toast } from 'vant'
 import { getProducts } from '@/api'
 
 export default {
   name: 'Favorites',
   components: {
-    [NavBar.name]: NavBar,
     [Empty.name]: Empty,
     [Image.name]: Image,
     [Icon.name]: Icon
@@ -73,9 +65,6 @@ export default {
       } catch (error) {
         console.error('加载收藏失败:', error)
       }
-    },
-    onClickLeft() {
-      this.$router.back()
     },
     goToProduct(id) {
       this.$router.push(`/product/${id}`)

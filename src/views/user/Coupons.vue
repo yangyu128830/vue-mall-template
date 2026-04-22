@@ -1,12 +1,5 @@
 <template>
   <div class="coupons">
-    <van-nav-bar
-      title="红包卡卷"
-      left-text="返回"
-      left-arrow
-      @click-left="onClickLeft"
-    />
-
     <van-tabs v-model:active="activeTab" color="#667eea" sticky>
       <van-tab title="可使用">
         <div class="coupons-content">
@@ -110,12 +103,11 @@
 </template>
 
 <script>
-import { NavBar, Tabs, Tab, Empty, Button, Icon, Toast } from 'vant'
+import { Tabs, Tab, Empty, Button, Icon, Toast } from 'vant'
 
 export default {
   name: 'Coupons',
   components: {
-    [NavBar.name]: NavBar,
     [Tabs.name]: Tabs,
     [Tab.name]: Tab,
     [Empty.name]: Empty,
@@ -166,9 +158,6 @@ export default {
         validity: '2026-03-31',
         range: '新人专享'
       }))
-    },
-    onClickLeft() {
-      this.$router.back()
     },
     useCoupon(coupon) {
       Toast('即将跳转到商城首页使用优惠券')
