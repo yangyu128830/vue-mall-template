@@ -405,3 +405,23 @@ export const deleteOrder = (id) => {
     }, 100)
   })
 }
+
+// 更新用户信息
+export const updateUserInfo = (data) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      Object.assign(mockUser, data)
+      resolve({ success: true, message: '信息更新成功', data: mockUser })
+    }, 100)
+  })
+}
+
+// 更新用户头像
+export const updateUserAvatar = (avatarUrl) => {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      mockUser.avatar = avatarUrl
+      resolve({ success: true, message: '头像更新成功', data: { avatar: avatarUrl } })
+    }, 100)
+  })
+}
