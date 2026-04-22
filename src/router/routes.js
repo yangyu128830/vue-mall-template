@@ -107,6 +107,12 @@ const frameOut = [
     name: 'orderDetail',
     meta: { auth: 1, title: '订单详情' },
     component: () => import('@/views/order/OrderDetail')
+  },
+  {
+    path: '/personal-info',
+    name: 'personalInfo',
+    meta: { auth: 1, title: '个人信息' },
+    component: () => import('@/views/user/PersonalInfo')
   }
 ]
 

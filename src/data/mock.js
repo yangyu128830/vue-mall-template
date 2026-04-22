@@ -239,8 +239,17 @@ export const mockProductSku = [
 
 // 模拟用户数据
 export const mockUser = {
+  id: 1,
   name: '测试用户',
-  avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar%20icon%20professional%20portrait%20minimalist&image_size=square'
+  avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar%20icon%20professional%20portrait%20minimalist&image_size=square',
+  phone: '138****8888',
+  email: 'test@example.com',
+  gender: 1, // 1: 男, 2: 女, 0: 保密
+  birthday: '1990-01-01',
+  bio: '这个人很懒，什么都没有留下...',
+  level: 'VIP会员',
+  points: 1280,
+  balance: 99.9
 }
 
 // 模拟登录返回数据
