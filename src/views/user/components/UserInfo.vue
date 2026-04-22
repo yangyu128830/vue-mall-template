@@ -17,24 +17,29 @@
       <van-icon name="arrow" color="white" size="18" class="user-info__arrow" />
     </div>
     <div class="user-info__stats">
-      <div class="user-info__stat-item">
+      <div class="user-info__stat-item" @click="goToFavorites">
         <div class="user-info__stat-value">12</div>
         <div class="user-info__stat-label">收藏夹</div>
       </div>
       <div class="user-info__stat-divider" />
-      <div class="user-info__stat-item">
+      <div class="user-info__stat-item" @click="goToFollowShops">
         <div class="user-info__stat-value">8</div>
         <div class="user-info__stat-label">关注店铺</div>
       </div>
       <div class="user-info__stat-divider" />
-      <div class="user-info__stat-item">
+      <div class="user-info__stat-item" @click="goToFootprints">
         <div class="user-info__stat-value">56</div>
         <div class="user-info__stat-label">足迹</div>
       </div>
       <div class="user-info__stat-divider" />
-      <div class="user-info__stat-item">
+      <div class="user-info__stat-item" @click="goToCoupons">
         <div class="user-info__stat-value">3</div>
         <div class="user-info__stat-label">红包卡卷</div>
+      </div>
+      <div class="user-info__stat-divider" />
+      <div class="user-info__stat-item" @click="goToMemberCenter">
+        <div class="user-info__stat-value">VIP</div>
+        <div class="user-info__stat-label">会员中心</div>
       </div>
     </div>
 
@@ -106,6 +111,21 @@ export default {
     ...mapActions('user', ['updateAvatar']),
     goToPersonalInfo() {
       this.$router.push('/personal-info')
+    },
+    goToFavorites() {
+      this.$router.push('/favorites')
+    },
+    goToFollowShops() {
+      this.$router.push('/follow-shops')
+    },
+    goToFootprints() {
+      this.$router.push('/footprints')
+    },
+    goToCoupons() {
+      this.$router.push('/coupons')
+    },
+    goToMemberCenter() {
+      this.$router.push('/member-center')
     },
     handleHeaderClick() {
       this.isClicking = true
