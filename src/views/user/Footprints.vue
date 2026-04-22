@@ -1,17 +1,10 @@
 <template>
   <div class="footprints">
-    <van-nav-bar
-      title="浏览足迹"
-      left-text="返回"
-      left-arrow
-      @click-left="onClickLeft"
-    >
-      <template #right>
-        <span class="edit-btn" @click="toggleEdit">
-          {{ isEditing ? '完成' : '编辑' }}
-        </span>
-      </template>
-    </van-nav-bar>
+    <div class="footprints-header">
+      <span class="edit-btn" @click="toggleEdit">
+        {{ isEditing ? '完成' : '编辑' }}
+      </span>
+    </div>
 
     <div class="footprints-content">
       <van-empty v-if="footprints.length === 0" description="暂无浏览记录" />
@@ -61,13 +54,12 @@
 </template>
 
 <script>
-import { NavBar, Empty, Image, Grid, GridItem, Icon, Checkbox, Button, Toast } from 'vant'
+import { Empty, Image, Grid, GridItem, Icon, Checkbox, Button, Toast } from 'vant'
 import { getProducts } from '@/api'
 
 export default {
   name: 'Footprints',
   components: {
-    [NavBar.name]: NavBar,
     [Empty.name]: Empty,
     [Image.name]: Image,
     [Grid.name]: Grid,
@@ -130,9 +122,6 @@ export default {
         console.error('加载足迹失败:', error)
       }
     },
-    onClickLeft() {
-      this.$router.back()
-    },
     goToProduct(id) {
       if (!this.isEditing) {
         this.$router.push(`/product/${id}`)
@@ -170,10 +159,24 @@ export default {
   background-color #f5f5f5
   padding-bottom 60px
 
+.footprints-header
+  display flex
+  justify-content flex-end
+  padding 12px 16px
+  background white
+  border-bottom 1px solid #eee
+
 .edit-btn
   font-size 14px
   color #667eea
   cursor pointer
+  padding 4px 12px
+  border-radius 16px
+  background rgba(102, 126, 234, 0.1)
+  transition all 0.3s ease
+
+  &:hover
+    background rgba(102, 126, 234, 0.2)
 
 .footprints-content
   padding 16px

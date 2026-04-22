@@ -1,12 +1,5 @@
 <template>
   <div class="follow-shops">
-    <van-nav-bar
-      title="关注店铺"
-      left-text="返回"
-      left-arrow
-      @click-left="onClickLeft"
-    />
-
     <div class="follow-shops-content">
       <van-empty v-if="shops.length === 0" description="暂无关注店铺" />
       <div v-else class="shops-list">
@@ -50,12 +43,11 @@
 </template>
 
 <script>
-import { NavBar, Empty, Image, Button, Toast } from 'vant'
+import { Empty, Image, Button, Toast } from 'vant'
 
 export default {
   name: 'FollowShops',
   components: {
-    [NavBar.name]: NavBar,
     [Empty.name]: Empty,
     [Image.name]: Image,
     [Button.name]: Button
@@ -86,9 +78,6 @@ export default {
           `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fashion%20product%20clothing%20accessory%20ecommerce&image_size=square`
         )
       }))
-    },
-    onClickLeft() {
-      this.$router.back()
     },
     goToShop(id) {
       Toast('店铺页面开发中...')
