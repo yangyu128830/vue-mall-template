@@ -20,6 +20,7 @@
     <van-tabbar v-if="!isTableNav" route class="app-tab-bar">
       <van-tabbar-item to="/home" icon="home-o">{{ $t('layout.home') }}</van-tabbar-item>
       <van-tabbar-item to="/sort" icon="apps-o">{{ $t('layout.sort') }}</van-tabbar-item>
+      <van-tabbar-item to="/discount" icon="fire-o">51提前优惠</van-tabbar-item>
       <van-tabbar-item to="/message" icon="chat-o" :badge="totalUnread > 0 ? totalUnread : ''">消息</van-tabbar-item>
       <van-tabbar-item to="/cart" icon="shopping-cart-o">{{ $t('layout.cart') }}</van-tabbar-item>
       <van-tabbar-item to="/user" icon="user-o">{{ $t('layout.user') }}</van-tabbar-item>
