@@ -241,6 +241,8 @@ export default {
   left 0
   right 0
   z-index 100
+  cursor pointer
+  transition all 0.3s ease
 
   >>>.van-nav-bar__title
     color white
@@ -251,37 +253,93 @@ export default {
 
   >>>.van-icon-arrow-left
     color white
+    transition transform 0.2s ease
+
+  >>>.van-nav-bar__left:active .van-icon-arrow-left
+    transform translateX(-2px)
 
 .order-list__tabs
   >>>.van-tabs__nav
     background white
     padding 0 8px
+    box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
 
   >>>.van-tab
     font-size 13px
     font-weight 500
+    cursor pointer
+    transition all 0.3s ease
+    position relative
+    overflow hidden
+
+    &:hover
+      color #667eea
+
+    &:before
+      content ''
+      position absolute
+      bottom 0
+      left 50%
+      width 0
+      height 3px
+      background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
+      transition all 0.3s ease
+      transform translateX(-50%)
+      opacity 0
+
+    &:hover:before
+      width 60%
+      opacity 0.3
 
   >>>.van-tabs__line
     background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
     height 3px
     border-radius 2px
+    transition transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)
 
 .order-list__content
   padding 12px
   padding-top 8px
+  animation fadeIn 0.4s ease-out
 
 .order-list__empty
   margin-top 100px
+  animation fadeIn 0.4s ease-out
 
 .order-card
   background white
   border-radius 12px
   margin-bottom 12px
   box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
-  transition all 0.3s ease
+  transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+  cursor pointer
+  position relative
+  overflow hidden
+  transform translateZ(0)
+
+  &:hover
+    transform translateY(-4px) scale(1.005)
+    box-shadow 0 8px 30px rgba(102, 126, 234, 0.18)
+    border-radius 16px
 
   &:active
-    transform scale(0.99)
+    transform translateY(-1px) scale(0.998)
+    box-shadow 0 4px 15px rgba(102, 126, 234, 0.15)
+
+  &:before
+    content ''
+    position absolute
+    top 0
+    left 0
+    right 0
+    height 2px
+    background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
+    transform scaleX(0)
+    transform-origin left
+    transition transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)
+
+  &:hover:before
+    transform scaleX(1)
 
 .order-card__header
   display flex
@@ -289,32 +347,69 @@ export default {
   align-items center
   padding 14px 16px
   border-bottom 1px solid #f5f5f5
+  transition background 0.2s ease
 
 .order-card__order-no
   font-size 12px
   color #999
+  font-weight 500
+  transition color 0.3s ease
+
+  .order-card:hover &
+    color #667eea
 
 .order-card__status
   font-size 14px
   font-weight 600
+  position relative
+  padding 4px 12px
+  border-radius 20px
+  background #f5f5f5
+  transition all 0.3s ease
 
   &--pending
     color #ff4d4f
+    background rgba(255, 77, 79, 0.08)
+
+    .order-card:hover &
+      background rgba(255, 77, 79, 0.15)
+      transform scale(1.05)
 
   &--paid
     color #faad14
+    background rgba(250, 173, 20, 0.08)
+
+    .order-card:hover &
+      background rgba(250, 173, 20, 0.15)
+      transform scale(1.05)
 
   &--shipped
     color #1890ff
+    background rgba(24, 144, 255, 0.08)
+
+    .order-card:hover &
+      background rgba(24, 144, 255, 0.15)
+      transform scale(1.05)
 
   &--completed
     color #52c41a
+    background rgba(82, 196, 26, 0.08)
+
+    .order-card:hover &
+      background rgba(82, 196, 26, 0.15)
+      transform scale(1.05)
 
   &--aftersale
     color #722ed1
+    background rgba(114, 46, 209, 0.08)
+
+    .order-card:hover &
+      background rgba(114, 46, 209, 0.15)
+      transform scale(1.05)
 
   &--cancelled
     color #999
+    background #f5f5f5
 
 .order-card__items
   padding 12px 16px
@@ -323,6 +418,18 @@ export default {
   display flex
   padding 8px 0
   border-bottom 1px solid #f5f5f5
+  transition all 0.3s ease
+  cursor pointer
+
+  &:hover
+    background rgba(102, 126, 234, 0.02)
+
+    .order-item__image
+      transform scale(1.05)
+      box-shadow 0 4px 15px rgba(0, 0, 0, 0.1)
+
+    .order-item__name
+      color #667eea
 
   &--last
     border-bottom none
@@ -334,6 +441,7 @@ export default {
   object-fit cover
   margin-right 12px
   background #f5f5f5
+  transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
 
 .order-item__info
   flex 1
@@ -351,6 +459,7 @@ export default {
   display -webkit-box
   -webkit-line-clamp 2
   -webkit-box-orient vertical
+  transition color 0.3s ease
 
 .order-item__sku
   font-size 12px
@@ -361,6 +470,11 @@ export default {
   border-radius 4px
   display inline-block
   align-self flex-start
+  transition all 0.3s ease
+
+  .order-item:hover &
+    background rgba(102, 126, 234, 0.1)
+    color #667eea
 
 .order-item__price-row
   display flex
@@ -372,10 +486,16 @@ export default {
   font-size 15px
   font-weight 700
   color #ff4d4f
+  transition all 0.3s ease
+  position relative
+
+  .order-item:hover &
+    transform scale(1.05)
 
 .order-item__quantity
   font-size 13px
   color #999
+  transition color 0.3s ease
 
 .order-card__footer
   display flex
@@ -383,10 +503,18 @@ export default {
   align-items center
   padding 12px 16px
   border-top 1px solid #f5f5f5
+  transition background 0.2s ease
+
+  .order-card:hover &
+    background rgba(245, 245, 245, 0.5)
 
 .order-card__total
   font-size 13px
   color #666
+  transition color 0.3s ease
+
+  .order-card:hover &
+    color #333
 
 .order-card__amount
   margin-left 8px
@@ -395,18 +523,72 @@ export default {
   font-size 15px
   font-weight 700
   color #ff4d4f
+  transition all 0.3s ease
+
+  .order-card:hover &
+    transform scale(1.05)
 
 .order-card__actions
   display flex
 
 .order-card__btn
   margin-left 8px
+  overflow hidden
+  position relative
+  transform translateZ(0)
 
   &--cancel
     >>>.van-button__text
       color #666
+      transition color 0.2s ease
+
+    >>>.van-button--default
+      transition all 0.3s ease
+      border-color #e8e8e8
+
+    >>>.van-button--default:hover
+      color #ff4d4f
+      border-color #ff4d4f
+      background rgba(255, 77, 79, 0.05)
+
+  >>>.van-button
+    border-radius 16px
+    font-weight 500
+    transition all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)
+
+  >>>.van-button:hover
+    transform translateY(-2px)
+    box-shadow 0 4px 12px rgba(102, 126, 234, 0.3)
+
+  >>>.van-button:active
+    transform translateY(-1px)
+    box-shadow 0 2px 8px rgba(102, 126, 234, 0.2)
 
   >>>.van-button--primary
     background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
     border none
+    position relative
+    overflow hidden
+
+    &:before
+      content ''
+      position absolute
+      top 0
+      left -100%
+      width 100%
+      height 100%
+      background linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent)
+      transition left 0.5s ease
+
+    &:hover:before
+      left 100%
+
+@keyframes fadeIn
+  0%
+    opacity 0
+    transform translateY(10px)
+
+  100%
+    opacity 1
+    transform translateY(0)
 </style>
