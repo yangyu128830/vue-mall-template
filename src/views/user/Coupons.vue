@@ -1,6 +1,6 @@
 <template>
   <div class="coupons">
-    <van-tabs v-model:active="activeTab" color="#667eea" sticky>
+    <van-tabs v-model="activeTab" color="#667eea" sticky>
       <van-tab title="可使用">
         <div class="coupons-content">
           <van-empty v-if="availableCoupons.length === 0" description="暂无可用优惠券" />

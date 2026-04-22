@@ -130,7 +130,9 @@ export default {
     toggleEdit() {
       this.isEditing = !this.isEditing
       if (!this.isEditing) {
-        this.footprints.forEach(item => item.checked = false)
+        this.footprints.forEach(item => {
+          item.checked = false
+        })
       }
     },
     onSelectAllChange(checked) {

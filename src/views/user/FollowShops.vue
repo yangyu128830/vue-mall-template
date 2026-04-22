@@ -74,7 +74,7 @@ export default {
         fans: (Math.random() * 10 + 1).toFixed(1),
         products: Math.floor(Math.random() * 500) + 100,
         isFollowed: true,
-        recentProducts: Array(3).fill().map((_, i) => 
+        recentProducts: Array(3).fill().map((_, i) =>
           `https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=fashion%20product%20clothing%20accessory%20ecommerce&image_size=square`
         )
       }))
