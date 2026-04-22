@@ -13,9 +13,11 @@
       <van-icon slot="right" name="search" />
     </van-nav-bar>
     <!-- 页面 -->
-    <keep-alive :include="cache">
-      <router-view />
-    </keep-alive>
+    <transition name="page-slide" mode="out-in">
+      <keep-alive :include="cache">
+        <router-view :key="$route.fullPath" />
+      </keep-alive>
+    </transition>
     <!-- 底栏 -->
     <van-tabbar v-if="!isTableNav" route class="app-tab-bar">
       <van-tabbar-item to="/home" icon="home-o">{{ $t('layout.home') }}</van-tabbar-item>
@@ -67,4 +69,21 @@ export default {
 <style lang="stylus" scoped>
 .layout
   background-color background-color
+
+.page-slide-enter-active,
+.page-slide-leave-active
+  transition all 0.35s cubic-bezier(0.4, 0, 0.2, 1)
+
+.page-slide-enter-from
+  transform translateX(30px)
+  opacity 0
+
+.page-slide-leave-to
+  transform translateX(-30px)
+  opacity 0
+
+.page-slide-enter-to,
+.page-slide-leave-from
+  transform translateX(0)
+  opacity 1
 </style>

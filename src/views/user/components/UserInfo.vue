@@ -1,8 +1,18 @@
 <template>
   <div class="user-info-wrapper">
-    <div class="user-info__header" @click="goToPersonalInfo">
+    <div 
+      class="user-info__header" 
+      :class="{ 'click-effect': isClicking }"
+      @click="handleHeaderClick"
+    >
       <div class="user-info__profile">
-        <van-image round :src="userAvatar" class="user-info__avatar" @click.stop="showAvatarPreview = true" />
+        <van-image 
+          round 
+          :src="userAvatar" 
+          class="user-info__avatar" 
+          :class="{ 'click-effect': isAvatarClicking }"
+          @click.stop="handleAvatarClick" 
+        />
         <div class="user-info__text">
           <div class="user-info__name">{{ userName }}</div>
           <div class="user-info__level">{{ userLevel }}</div>
@@ -79,7 +89,9 @@ export default {
   },
   data() {
     return {
-      showAvatarPreview: false
+      showAvatarPreview: false,
+      isClicking: false,
+      isAvatarClicking: false
     }
   },
   computed: {
@@ -98,6 +110,20 @@ export default {
     ...mapActions('user', ['updateAvatar']),
     goToPersonalInfo() {
       this.$router.push('/personal-info')
+    },
+    handleHeaderClick() {
+      this.isClicking = true
+      setTimeout(() => {
+        this.isClicking = false
+        this.goToPersonalInfo()
+      }, 200)
+    },
+    handleAvatarClick() {
+      this.isAvatarClicking = true
+      setTimeout(() => {
+        this.isAvatarClicking = false
+        this.showAvatarPreview = true
+      }, 200)
     },
     changeAvatar() {
       this.showAvatarPreview = false
@@ -138,6 +164,11 @@ export default {
   padding-top 56px
   border-radius 0 0 24px 24px
   box-shadow 0 8px 24px rgba(102, 126, 234, 0.25)
+  transition all 0.3s ease
+
+  &:hover
+    box-shadow 0 12px 32px rgba(102, 126, 234, 0.4)
+    transform translateY(-2px)
 
 .user-info
   &__header
@@ -145,6 +176,16 @@ export default {
     align-items center
     justify-content space-between
     margin-bottom 20px
+    cursor pointer
+    transition all 0.3s ease
+    position relative
+
+    &:hover
+      transform scale(1.02)
+
+      .user-info__arrow
+        transform translateX(4px)
+        opacity 1
 
   &__profile
     display flex
@@ -155,12 +196,20 @@ export default {
     height 68px
     border 3px solid rgba(255, 255, 255, 0.4)
     box-shadow 0 4px 16px rgba(0, 0, 0, 0.2)
+    cursor pointer
+    transition all 0.3s ease
+
+    &:hover
+      transform scale(1.1) rotate(5deg)
+      box-shadow 0 8px 24px rgba(0, 0, 0, 0.3)
+      border-color rgba(255, 255, 255, 0.8)
 
   &__text
     margin-left 16px
     display flex
     flex-direction column
     justify-content center
+    transition all 0.3s ease
 
   &__name
     font-size 20px
@@ -168,6 +217,10 @@ export default {
     color white
     margin-bottom 4px
     text-shadow 0 2px 8px rgba(0, 0, 0, 0.15)
+    transition all 0.3s ease
+
+    .user-info__header:hover &
+      transform translateX(4px)
 
   &__level
     font-size 12px
@@ -177,9 +230,15 @@ export default {
     border-radius 12px
     font-weight 500
     align-self flex-start
+    transition all 0.3s ease
+
+    .user-info__header:hover &
+      background rgba(255, 255, 255, 0.3)
+      transform scale(1.05)
 
   &__arrow
     opacity 0.7
+    transition all 0.3s ease
 
   &__stats
     display flex
@@ -189,12 +248,18 @@ export default {
     backdrop-filter blur(10px)
     border-radius 16px
     padding 16px 8px
+    transition all 0.3s ease
 
   &__stat-item
     display flex
     flex-direction column
     align-items center
     flex 1
+    cursor pointer
+    transition all 0.3s ease
+
+    &:hover
+      transform translateY(-4px)
 
   &__stat-value
     font-size 18px
@@ -202,16 +267,27 @@ export default {
     color white
     margin-bottom 4px
     text-shadow 0 2px 8px rgba(0, 0, 0, 0.1)
+    transition all 0.3s ease
+
+    .user-info__stat-item:hover &
+      transform scale(1.15)
+      text-shadow 0 4px 12px rgba(0, 0, 0, 0.2)
 
   &__stat-label
     font-size 11px
     color rgba(255, 255, 255, 0.8)
     font-weight 500
+    transition all 0.3s ease
+
+    .user-info__stat-item:hover &
+      color white
+      font-weight 600
 
   &__stat-divider
     width 1px
     height 24px
     background rgba(255, 255, 255, 0.3)
+    transition all 0.3s ease
 
 .avatar-preview
   height 100%
@@ -240,8 +316,29 @@ export default {
 .preview-avatar
   width 200px
   height 200px
+  transition all 0.3s ease
+
+  &:hover
+    transform scale(1.05)
+    box-shadow 0 12px 32px rgba(0, 0, 0, 0.2)
 
 .preview-actions
   padding 16px 32px
   padding-bottom 32px
+
+.click-effect
+  animation clickRipple 0.4s ease-out
+
+@keyframes clickRipple
+  0%
+    transform scale(1)
+    opacity 1
+
+  50%
+    transform scale(0.98)
+    opacity 0.8
+
+  100%
+    transform scale(1)
+    opacity 1
 </style>
