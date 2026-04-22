@@ -6,16 +6,16 @@
       class="order-detail__nav-bar"
       @click-left="onClickLeft"
     />
-    <div class="order-detail__content" v-if="order">
+    <div v-if="order" class="order-detail__content">
       <div class="order-detail__status-card" :class="'order-detail__status-card--' + order.status">
         <van-icon :name="getStatusIcon(order.status)" class="order-detail__status-icon" />
         <div class="order-detail__status-info">
           <div class="order-detail__status-text">{{ order.statusText }}</div>
-          <div class="order-detail__status-desc" v-if="getStatusDesc(order.status)">{{ getStatusDesc(order.status) }}</div>
+          <div v-if="getStatusDesc(order.status)" class="order-detail__status-desc">{{ getStatusDesc(order.status) }}</div>
         </div>
       </div>
 
-      <div class="order-detail__card" v-if="order.address">
+      <div v-if="order.address" class="order-detail__card">
         <div class="order-detail__card-header">
           <van-icon name="location-o" class="order-detail__card-icon" />
           <span class="order-detail__card-title">收货地址</span>
@@ -44,7 +44,7 @@
             :class="{ 'order-item--last': index === order.items.length - 1 }"
             @click="goToProduct(item)"
           >
-            <img :src="item.image" class="order-item__image" />
+            <img :src="item.image" class="order-item__image">
             <div class="order-item__info">
               <div class="order-item__name">{{ item.name }}</div>
               <div class="order-item__sku">{{ item.sku }}</div>
@@ -71,22 +71,22 @@
             <span class="order-detail__info-label">下单时间</span>
             <span class="order-detail__info-value">{{ order.createTime }}</span>
           </div>
-          <div class="order-detail__info-item" v-if="order.payTime">
+          <div v-if="order.payTime" class="order-detail__info-item">
             <span class="order-detail__info-label">支付时间</span>
             <span class="order-detail__info-value">{{ order.payTime }}</span>
           </div>
-          <div class="order-detail__info-item" v-if="order.shipTime">
+          <div v-if="order.shipTime" class="order-detail__info-item">
             <span class="order-detail__info-label">发货时间</span>
             <span class="order-detail__info-value">{{ order.shipTime }}</span>
           </div>
-          <div class="order-detail__info-item" v-if="order.receiveTime">
+          <div v-if="order.receiveTime" class="order-detail__info-item">
             <span class="order-detail__info-label">收货时间</span>
             <span class="order-detail__info-value">{{ order.receiveTime }}</span>
           </div>
         </div>
       </div>
 
-      <div class="order-detail__card" v-if="order.logistics">
+      <div v-if="order.logistics" class="order-detail__card">
         <div class="order-detail__card-header">
           <van-icon name="truck" class="order-detail__card-icon" />
           <span class="order-detail__card-title">物流信息</span>
@@ -112,7 +112,7 @@
         </van-steps>
       </div>
 
-      <div class="order-detail__card" v-if="order.aftersale">
+      <div v-if="order.aftersale" class="order-detail__card">
         <div class="order-detail__card-header">
           <van-icon name="service-o" class="order-detail__card-icon" />
           <span class="order-detail__card-title">售后信息</span>
@@ -160,11 +160,11 @@
             <span class="order-detail__info-label">商品总额</span>
             <span class="order-detail__info-value">¥{{ order.totalAmount.toFixed(2) }}</span>
           </div>
-          <div class="order-detail__info-item" v-if="order.freight > 0">
+          <div v-if="order.freight > 0" class="order-detail__info-item">
             <span class="order-detail__info-label">运费</span>
             <span class="order-detail__info-value">¥{{ order.freight.toFixed(2) }}</span>
           </div>
-          <div class="order-detail__info-item" v-if="order.discountAmount > 0">
+          <div v-if="order.discountAmount > 0" class="order-detail__info-item">
             <span class="order-detail__info-label">优惠</span>
             <span class="order-detail__info-value order-detail__discount">-¥{{ order.discountAmount.toFixed(2) }}</span>
           </div>

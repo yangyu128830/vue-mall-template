@@ -1,17 +1,13 @@
 <template>
   <div class="user-info-wrapper">
-    <div 
-      class="user-info__header" 
-      :class="{ 'click-effect': isClicking }"
-      @click="handleHeaderClick"
-    >
+    <div class="user-info__header" :class="{ 'click-effect': isClicking }" @click="handleHeaderClick">
       <div class="user-info__profile">
-        <van-image 
-          round 
-          :src="userAvatar" 
-          class="user-info__avatar" 
+        <van-image
+          round
+          :src="userAvatar"
+          class="user-info__avatar"
           :class="{ 'click-effect': isAvatarClicking }"
-          @click.stop="handleAvatarClick" 
+          @click.stop="handleAvatarClick"
         />
         <div class="user-info__text">
           <div class="user-info__name">{{ userName }}</div>
@@ -43,7 +39,7 @@
     </div>
 
     <van-popup
-      v-model:show="showAvatarPreview"
+      v-model="showAvatarPreview"
       round
       position="bottom"
       :style="{ height: '60%' }"
@@ -65,12 +61,12 @@
     </van-popup>
 
     <input
-      type="file"
       ref="fileInput"
+      type="file"
       accept="image/*"
       style="display: none"
       @change="handleFileChange"
-    />
+    >
   </div>
 </template>
 
@@ -141,7 +137,7 @@ export default {
       }
 
       const reader = new FileReader()
-      reader.onload = async (event) => {
+      reader.onload = async(event) => {
         const avatarUrl = event.target.result
         try {
           await this.updateAvatar(avatarUrl)

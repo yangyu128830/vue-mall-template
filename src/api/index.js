@@ -125,14 +125,14 @@ export const getHotProducts = (params) => {
   return new Promise(resolve => {
     setTimeout(() => {
       let data = [...mockHotProducts]
-      
+
       if (params && params.keyword) {
-        data = data.filter(item => 
-          item.name.includes(params.keyword) || 
+        data = data.filter(item =>
+          item.name.includes(params.keyword) ||
           item.description.includes(params.keyword)
         )
       }
-      
+
       if (params && params.priceRange && params.priceRange !== 'all') {
         const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
         if (max) {
@@ -141,7 +141,7 @@ export const getHotProducts = (params) => {
           data = data.filter(item => item.currentPrice >= min)
         }
       }
-      
+
       if (params && params.sortBy) {
         switch (params.sortBy) {
           case 'price-asc':
@@ -159,7 +159,7 @@ export const getHotProducts = (params) => {
             break
         }
       }
-      
+
       resolve({ data, count: data.length })
     }, 100)
   })
@@ -170,14 +170,14 @@ export const getRecommendProducts = (params) => {
   return new Promise(resolve => {
     setTimeout(() => {
       let data = [...mockRecommendProducts]
-      
+
       if (params && params.keyword) {
-        data = data.filter(item => 
-          item.name.includes(params.keyword) || 
+        data = data.filter(item =>
+          item.name.includes(params.keyword) ||
           item.description.includes(params.keyword)
         )
       }
-      
+
       if (params && params.priceRange && params.priceRange !== 'all') {
         const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
         if (max) {
@@ -186,7 +186,7 @@ export const getRecommendProducts = (params) => {
           data = data.filter(item => item.currentPrice >= min)
         }
       }
-      
+
       if (params && params.sortBy) {
         switch (params.sortBy) {
           case 'price-asc':
@@ -204,7 +204,7 @@ export const getRecommendProducts = (params) => {
             break
         }
       }
-      
+
       resolve({ data, count: data.length })
     }, 100)
   })
@@ -215,14 +215,14 @@ export const getPriceDropProducts = (params) => {
   return new Promise(resolve => {
     setTimeout(() => {
       let data = [...mockPriceDropProducts]
-      
+
       if (params && params.keyword) {
-        data = data.filter(item => 
-          item.name.includes(params.keyword) || 
+        data = data.filter(item =>
+          item.name.includes(params.keyword) ||
           item.description.includes(params.keyword)
         )
       }
-      
+
       if (params && params.priceRange && params.priceRange !== 'all') {
         const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
         if (max) {
@@ -231,7 +231,7 @@ export const getPriceDropProducts = (params) => {
           data = data.filter(item => item.currentPrice >= min)
         }
       }
-      
+
       if (params && params.sortBy) {
         switch (params.sortBy) {
           case 'price-asc':
@@ -245,7 +245,7 @@ export const getPriceDropProducts = (params) => {
             break
         }
       }
-      
+
       resolve({ data, count: data.length })
     }, 100)
   })
@@ -257,7 +257,7 @@ export const searchProducts = (params) => {
     setTimeout(() => {
       const type = params && params.type
       let data = []
-      
+
       switch (type) {
         case 'recommend':
           data = [...mockRecommendProducts]
@@ -268,14 +268,14 @@ export const searchProducts = (params) => {
         default:
           data = [...mockHotProducts, ...mockRecommendProducts]
       }
-      
+
       if (params && params.keyword) {
-        data = data.filter(item => 
-          item.name.includes(params.keyword) || 
+        data = data.filter(item =>
+          item.name.includes(params.keyword) ||
           item.description.includes(params.keyword)
         )
       }
-      
+
       if (params && params.priceRange && params.priceRange !== 'all') {
         const [min, max] = params.priceRange.split('-').map(v => v === '+' ? Infinity : parseInt(v))
         if (max) {
@@ -284,7 +284,7 @@ export const searchProducts = (params) => {
           data = data.filter(item => item.currentPrice >= min)
         }
       }
-      
+
       if (params && params.sortBy) {
         switch (params.sortBy) {
           case 'price-asc':
@@ -302,7 +302,7 @@ export const searchProducts = (params) => {
             break
         }
       }
-      
+
       resolve({ data, count: data.length })
     }, 100)
   })
@@ -313,17 +313,17 @@ export const getOrders = (params) => {
   return new Promise(resolve => {
     setTimeout(() => {
       let data = [...mockOrders]
-      
+
       if (params && params.status && params.status !== 'all') {
         data = data.filter(item => item.status === params.status)
       }
-      
+
       const page = (params && params.page) || 1
       const pageSize = 10
       const start = (page - 1) * pageSize
       const end = start + pageSize
       const pageData = data.slice(start, end)
-      
+
       resolve({ data: pageData, count: data.length })
     }, 100)
   })
@@ -421,7 +421,7 @@ export const updateUserAvatar = (avatarUrl) => {
   return new Promise(resolve => {
     setTimeout(() => {
       mockUser.avatar = avatarUrl
-      resolve({ success: true, message: '头像更新成功', data: { avatar: avatarUrl } })
+      resolve({ success: true, message: '头像更新成功', data: { avatar: avatarUrl }})
     }, 100)
   })
 }

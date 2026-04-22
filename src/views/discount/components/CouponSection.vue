@@ -5,8 +5,8 @@
       <span class="section-more">更多优惠券</span>
     </div>
     <div class="coupon-list">
-      <div 
-        v-for="coupon in coupons" 
+      <div
+        v-for="coupon in coupons"
         :key="coupon.id"
         class="coupon-item"
         :class="{ 'coupon-item--claimed': coupon.claimed }"
@@ -20,9 +20,9 @@
           <div class="coupon-condition">满{{ coupon.condition }}可用</div>
         </div>
         <div class="coupon-divider">
-          <div class="divider-circle divider-circle--top"></div>
-          <div class="divider-line"></div>
-          <div class="divider-circle divider-circle--bottom"></div>
+          <div class="divider-circle divider-circle--top" />
+          <div class="divider-line" />
+          <div class="divider-circle divider-circle--bottom" />
         </div>
         <div class="coupon-right">
           <div class="coupon-name">{{ coupon.name }}</div>

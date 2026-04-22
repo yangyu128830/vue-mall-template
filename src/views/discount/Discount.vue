@@ -1,9 +1,9 @@
 <template>
   <van-pull-refresh v-model="isLoading" class="discount" @refresh="onRefresh">
-    <discount-search-bar 
-      v-model="searchKeyword" 
-      :filters="filters" 
-      @search="onSearch" 
+    <discount-search-bar
+      v-model="searchKeyword"
+      :filters="filters"
+      @search="onSearch"
       @filter="onFilter"
     />
     <coupon-section :coupons="coupons" @claim="onClaimCoupon" />
@@ -23,10 +23,10 @@ import CouponSection from './components/CouponSection'
 import SectionHeader from './components/SectionHeader'
 import ProductSection from './components/ProductSection'
 import PriceDropSection from './components/PriceDropSection'
-import { 
-  getDiscountCoupons, 
-  getHotProducts, 
-  getRecommendProducts, 
+import {
+  getDiscountCoupons,
+  getHotProducts,
+  getRecommendProducts,
   getPriceDropProducts,
   searchProducts
 } from '@/api'
@@ -68,7 +68,7 @@ export default {
       const { data: hotProducts } = await getHotProducts()
       const { data: recommendProducts } = await getRecommendProducts()
       const { data: priceDropProducts } = await getPriceDropProducts()
-      
+
       this.coupons = coupons
       this.hotProducts = hotProducts
       this.recommendProducts = recommendProducts
@@ -87,11 +87,11 @@ export default {
         keyword: this.searchKeyword,
         ...this.filters
       }
-      
+
       const { data: hotProducts } = await searchProducts(params)
       const { data: recommendProducts } = await searchProducts({ ...params, type: 'recommend' })
       const { data: priceDropProducts } = await searchProducts({ ...params, type: 'priceDrop' })
-      
+
       this.hotProducts = hotProducts
       this.recommendProducts = recommendProducts
       this.priceDropProducts = priceDropProducts

@@ -1,7 +1,7 @@
 <template>
   <div class="price-drop-section">
-    <div 
-      v-for="product in products" 
+    <div
+      v-for="product in products"
       :key="product.id"
       class="price-drop-item"
       @click="goToProduct(product.id)"

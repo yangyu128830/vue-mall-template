@@ -7,8 +7,8 @@
       @click-left="onClickLeft"
     />
     <van-tabs v-model="activeTab" color="#667eea" class="order-list__tabs" sticky offset-top="46">
-      <van-tab v-for="(tab, index) in tabs" :key="tab.status" :title="tab.title">
-        <div class="order-list__content" v-if="orders.length > 0">
+      <van-tab v-for="tab in tabs" :key="tab.status" :title="tab.title">
+        <div v-if="orders.length > 0" class="order-list__content">
           <div
             v-for="order in orders"
             :key="order.id"
@@ -26,7 +26,7 @@
                 class="order-item"
                 :class="{ 'order-item--last': index === order.items.length - 1 }"
               >
-                <img :src="item.image" class="order-item__image" />
+                <img :src="item.image" class="order-item__image">
                 <div class="order-item__info">
                   <div class="order-item__name">{{ item.name }}</div>
                   <div class="order-item__sku">{{ item.sku }}</div>
