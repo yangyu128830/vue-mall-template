@@ -146,10 +146,10 @@ export default {
 
 <style lang="stylus" scoped>
 .discount-search-bar
-  background linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%)
+  background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
   padding 8px 16px
   padding-bottom 16px
-  box-shadow 0 4px 12px rgba(255, 107, 107, 0.2)
+  box-shadow 0 2px 12px rgba(102, 126, 234, 0.3)
 
 .search-wrapper
   margin-bottom 12px
@@ -220,7 +220,7 @@ export default {
 
   &.active
     background-color white
-    color #ff6b6b
+    color #667eea
     font-weight 600
 
   &:active

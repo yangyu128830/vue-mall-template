@@ -84,7 +84,7 @@ export default {
     transform translateY(-50%)
     width 4px
     height 16px
-    background linear-gradient(180deg, #ff6b6b 0%, #ffa500 100%)
+    background linear-gradient(180deg, #667eea 0%, #764ba2 100%)
     border-radius 2px
 
 .section-more
@@ -102,15 +102,15 @@ export default {
   width 100%
   margin-bottom 12px
   display flex
-  background linear-gradient(135deg, #fff5f5 0%, #fff 100%)
+  background linear-gradient(135deg, #f5f5ff 0%, #fff 100%)
   border-radius 12px
   overflow hidden
-  box-shadow 0 2px 8px rgba(255, 107, 107, 0.1)
+  box-shadow 0 2px 8px rgba(102, 126, 234, 0.1)
   transition all 0.3s ease
 
   &:active
     transform scale(0.98)
-    box-shadow 0 4px 16px rgba(255, 107, 107, 0.15)
+    box-shadow 0 4px 16px rgba(102, 126, 234, 0.15)
 
   &--claimed
     opacity 0.7
@@ -129,7 +129,7 @@ export default {
   align-items center
   justify-content center
   padding 16px 8px
-  background linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%)
+  background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
 
 .coupon-amount
   display flex
@@ -207,8 +207,8 @@ export default {
   color white
   padding 6px 16px
   border-radius 16px
-  background linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%)
-  box-shadow 0 2px 8px rgba(255, 107, 107, 0.3)
+  background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+  box-shadow 0 2px 8px rgba(102, 126, 234, 0.3)
 
 .coupon-claimed
   font-size 12px
