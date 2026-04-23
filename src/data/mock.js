@@ -1338,3 +1338,403 @@ export const mockBalanceRecords = [
     createTime: '2026-04-03 10:00'
   }
 ]
+
+export const mockBirthdayGifts = {
+  '普通会员': [
+    {
+      id: 1,
+      name: '生日积分礼包',
+      description: '生日当月购物双倍积分',
+      value: '2倍积分',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=birthday%20gift%20box%20gold%20coins%20celebration%20icon&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 2,
+      name: '生日优惠券',
+      description: '满99减10元生日专属券',
+      value: '¥10',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coupon%20voucher%20birthday%20celebration%20orange%20color&image_size=square',
+      stock: 999,
+      claimed: false
+    }
+  ],
+  '白银会员': [
+    {
+      id: 11,
+      name: '生日积分礼包',
+      description: '生日当月购物2.5倍积分',
+      value: '2.5倍积分',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=birthday%20gift%20box%20silver%20coins%20celebration%20icon&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 12,
+      name: '生日优惠券',
+      description: '满199减20元生日专属券',
+      value: '¥20',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coupon%20voucher%20birthday%20celebration%20silver%20color&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 13,
+      name: '免邮券礼包',
+      description: '生日当月2张免邮券',
+      value: '2张免邮券',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=free%20shipping%20icon%20truck%20delivery%20blue%20color&image_size=square',
+      stock: 999,
+      claimed: false
+    }
+  ],
+  '黄金会员': [
+    {
+      id: 21,
+      name: '生日积分礼包',
+      description: '生日当月购物3倍积分',
+      value: '3倍积分',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=birthday%20gift%20box%20gold%2coins%20premium%20celebration&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 22,
+      name: '生日优惠券',
+      description: '满299减50元生日专属券',
+      value: '¥50',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coupon%20voucher%20birthday%20celebration%20golden%20yellow&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 23,
+      name: '免邮券礼包',
+      description: '生日当月4张免邮券',
+      value: '4张免邮券',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=free%20shipping%20icon%20truck%20delivery%20golden%20color&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 24,
+      name: '专属生日礼盒',
+      description: '黄金会员专属生日礼盒（需联系客服领取）',
+      value: '专属礼盒',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20gift%20box%20golden%20ribbon%20luxury%20packaging&image_size=square',
+      stock: 100,
+      claimed: false
+    }
+  ],
+  '铂金会员': [
+    {
+      id: 31,
+      name: '生日积分礼包',
+      description: '生日当月购物4倍积分',
+      value: '4倍积分',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=birthday%20gift%20box%20platinum%20coins%20luxury%20celebration&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 32,
+      name: '生日优惠券',
+      description: '满499减100元生日专属券',
+      value: '¥100',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coupon%20voucher%20birthday%20celebration%20platinum%20white&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 33,
+      name: '免邮券礼包',
+      description: '生日当月6张免邮券',
+      value: '6张免邮券',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=free%20shipping%20icon%20truck%20delivery%20premium%20color&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 34,
+      name: '豪华生日礼盒',
+      description: '铂金会员专属豪华生日礼盒（需联系客服领取）',
+      value: '豪华礼盒',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20gift%20box%20platinum%20ribbon%20premium%20packaging&image_size=square',
+      stock: 50,
+      claimed: false
+    }
+  ],
+  '钻石会员': [
+    {
+      id: 41,
+      name: '生日积分礼包',
+      description: '生日当月购物5倍积分',
+      value: '5倍积分',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=birthday%20gift%20box%20diamond%20crystal%20premium%20celebration&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 42,
+      name: '生日优惠券',
+      description: '满699减150元生日专属券',
+      value: '¥150',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coupon%20voucher%20birthday%20celebration%20diamond%20blue&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 43,
+      name: '免邮券礼包',
+      description: '生日当月8张免邮券',
+      value: '8张免邮券',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=free%20shipping%20icon%20truck%20delivery%20diamond%20color&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 44,
+      name: '钻石生日礼盒',
+      description: '钻石会员专属钻石生日礼盒（需联系客服领取）',
+      value: '钻石礼盒',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20gift%20box%20diamond%20crystal%20premium%20packaging&image_size=square',
+      stock: 30,
+      claimed: false
+    },
+    {
+      id: 45,
+      name: '专属客服礼遇',
+      description: '生日当月享受专属客服经理1对1服务',
+      value: '专属服务',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=customer%20service%20icon%20vip%20diamond%20premium%20service&image_size=square',
+      stock: 999,
+      claimed: false
+    }
+  ],
+  '皇冠会员': [
+    {
+      id: 51,
+      name: '生日积分礼包',
+      description: '生日当月购物10倍积分',
+      value: '10倍积分',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=birthday%20gift%20box%20crown%20golden%20royal%20celebration&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 52,
+      name: '生日优惠券',
+      description: '满999减200元生日专属券',
+      value: '¥200',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=coupon%20voucher%20birthday%20celebration%20crown%20golden&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 53,
+      name: '免邮券礼包',
+      description: '生日当月无限免邮',
+      value: '无限免邮',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=free%20shipping%20icon%20truck%20delivery%20crown%20golden&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 54,
+      name: '至尊生日礼盒',
+      description: '皇冠会员专属至奢生日礼盒（需联系客服领取）',
+      value: '至尊礼盒',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20gift%20box%20crown%20golden%20royal%20premium%20packaging&image_size=square',
+      stock: 10,
+      claimed: false
+    },
+    {
+      id: 55,
+      name: '专属客服经理',
+      description: '生日当月享受专属客服经理全天候服务',
+      value: '专属经理',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=customer%20service%20manager%20icon%20vip%20crown%20premium&image_size=square',
+      stock: 999,
+      claimed: false
+    },
+    {
+      id: 56,
+      name: 'VIP年度礼盒优先',
+      description: '优先获得年度VIP专属礼盒选择权',
+      value: '优先选择权',
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=vip%20gift%20box%20crown%20golden%20exclusive%20packaging&image_size=square',
+      stock: 999,
+      claimed: false
+    }
+  ]
+}
+
+export const mockNewProducts = [
+  {
+    id: 1,
+    name: '高端智能手表 Pro',
+    description: '最新旗舰智能手表，支持心率监测、血氧检测、GPS定位',
+    price: 1299,
+    originalPrice: 1599,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=premium%20smartwatch%20black%20sleek%20modern%20design&image_size=square',
+    releaseDate: '2026-04-20',
+    priorityLevel: '黄金会员',
+    status: '预售中',
+    tags: ['首发', '限量']
+  },
+  {
+    id: 2,
+    name: '无线降噪耳机 Ultra',
+    description: '主动降噪技术，Hi-Fi音质，40小时超长续航',
+    price: 899,
+    originalPrice: 1199,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wireless%20headphones%20noise%20cancelling%20premium%20white&image_size=square',
+    releaseDate: '2026-04-22',
+    priorityLevel: '白银会员',
+    status: '即将发售',
+    tags: ['首发']
+  },
+  {
+    id: 3,
+    name: '轻薄笔记本 Air',
+    description: '13.3英寸超轻薄本，全金属机身，18小时续航',
+    price: 4999,
+    originalPrice: 5999,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=thin%20laptop%20silver%20modern%20sleek%20design&image_size=square',
+    releaseDate: '2026-04-25',
+    priorityLevel: '铂金会员',
+    status: '预约中',
+    tags: ['首发', '限量', '预约']
+  },
+  {
+    id: 4,
+    name: '智能家居套装',
+    description: '包含智能音箱、智能灯泡、智能门锁三件套',
+    price: 1299,
+    originalPrice: 1599,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smart%20home%20devices%20speaker%20light%20lock%20modern&image_size=square',
+    releaseDate: '2026-04-18',
+    priorityLevel: '普通会员',
+    status: '已发售',
+    tags: ['热销']
+  },
+  {
+    id: 5,
+    name: '旗舰游戏手机',
+    description: '最新骁龙处理器，120Hz高刷屏，5500mAh大电池',
+    price: 3999,
+    originalPrice: 4599,
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=gaming%20smartphone%20black%20rgb%20lights%20premium&image_size=square',
+    releaseDate: '2026-04-28',
+    priorityLevel: '钻石会员',
+    status: '即将发售',
+    tags: ['首发', '限量', '预约']
+  }
+]
+
+export const mockMemberDay = {
+  currentDate: '2026-04-23',
+  nextMemberDay: '2026-05-08',
+  memberDayRules: '每月8日、18日、28日为会员日',
+  benefits: [
+    {
+      id: 1,
+      name: '全场88折',
+      description: '会员日当天全场商品享88折优惠（部分商品除外）',
+      icon: 'price-tag',
+      color: '#ff6b6b'
+    },
+    {
+      id: 2,
+      name: '积分翻倍',
+      description: '会员日购物积分翻倍，最高可达10倍',
+      icon: 'gold-coin-o',
+      color: '#ffd700'
+    },
+    {
+      id: 3,
+      name: '专属优惠券',
+      description: '会员日可领取专属大额优惠券',
+      icon: 'coupon',
+      color: '#667eea'
+    },
+    {
+      id: 4,
+      name: '免邮服务',
+      description: '会员日当天全场免邮费',
+      icon: 'logistics',
+      color: '#4facfe'
+    }
+  ],
+  coupons: [
+    {
+      id: 1,
+      name: '会员日专属券',
+      amount: 50,
+      condition: 299,
+      requiredLevel: '普通会员',
+      stock: 500,
+      claimed: false
+    },
+    {
+      id: 2,
+      name: '会员日黄金券',
+      amount: 100,
+      condition: 499,
+      requiredLevel: '黄金会员',
+      stock: 300,
+      claimed: false
+    },
+    {
+      id: 3,
+      name: '会员日铂金券',
+      amount: 200,
+      condition: 899,
+      requiredLevel: '铂金会员',
+      stock: 100,
+      claimed: false
+    },
+    {
+      id: 4,
+      name: '会员日钻石券',
+      amount: 300,
+      condition: 1199,
+      requiredLevel: '钻石会员',
+      stock: 50,
+      claimed: false
+    }
+  ],
+  flashSaleProducts: [
+    {
+      id: 1,
+      name: '限量版运动鞋',
+      price: 299,
+      originalPrice: 599,
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=limited%20edition%20sneakers%20red%20black%20premium&image_size=square',
+      discount: '5折',
+      stock: 100,
+      sold: 45
+    },
+    {
+      id: 2,
+      name: '智能手环',
+      price: 99,
+      originalPrice: 199,
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smart%20band%20black%20fitness%20tracker%20modern&image_size=square',
+      discount: '5折',
+      stock: 200,
+      sold: 120
+    },
+    {
+      id: 3,
+      name: '无线充电器',
+      price: 49,
+      originalPrice: 99,
+      image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=wireless%20charger%20white%20modern%20sleek%20design&image_size=square',
+      discount: '5折',
+      stock: 300,
+      sold: 180
+    }
+  ]
+}

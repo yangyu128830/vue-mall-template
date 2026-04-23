@@ -143,6 +143,30 @@ const frameOut = [
     name: 'memberCenter',
     meta: { auth: 1, title: '会员中心' },
     component: () => import('@/views/user/MemberCenter')
+  },
+  {
+    path: '/member-service',
+    name: 'memberService',
+    meta: { auth: 1, title: '专属客服' },
+    component: () => import('@/views/user/MemberService')
+  },
+  {
+    path: '/member-birthday',
+    name: 'memberBirthday',
+    meta: { auth: 1, title: '生日礼物' },
+    component: () => import('@/views/user/MemberBirthday')
+  },
+  {
+    path: '/member-new-product',
+    name: 'memberNewProduct',
+    meta: { auth: 1, title: '新品优先' },
+    component: () => import('@/views/user/MemberNewProduct')
+  },
+  {
+    path: '/member-day',
+    name: 'memberDay',
+    meta: { auth: 1, title: '会员日' },
+    component: () => import('@/views/user/MemberDay')
   }
 ]
 
