@@ -1339,6 +1339,129 @@ export const mockBalanceRecords = [
   }
 ]
 
+export const mockRechargeRecords = [
+  {
+    id: 1,
+    orderNo: 'CZ202604220001',
+    type: 'wechat',
+    typeName: '微信支付',
+    amount: 500.00,
+    payMethod: '微信支付',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-04-22 14:30',
+    remark: '会员充值'
+  },
+  {
+    id: 2,
+    orderNo: 'CZ202604200002',
+    type: 'alipay',
+    typeName: '支付宝',
+    amount: 200.00,
+    payMethod: '支付宝',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-04-20 09:15',
+    remark: '购物充值'
+  },
+  {
+    id: 3,
+    orderNo: 'CZ202604180003',
+    type: 'bank',
+    typeName: '银行卡',
+    amount: 1000.00,
+    payMethod: '招商银行储蓄卡',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-04-18 20:00',
+    remark: '大额充值'
+  },
+  {
+    id: 4,
+    orderNo: 'CZ202604150004',
+    type: 'activity',
+    typeName: '活动赠送',
+    amount: 100.00,
+    payMethod: '系统发放',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-04-15 10:00',
+    remark: '会员日活动赠送'
+  },
+  {
+    id: 5,
+    orderNo: 'CZ202604120005',
+    type: 'wechat',
+    typeName: '微信支付',
+    amount: 300.00,
+    payMethod: '微信支付',
+    status: 'pending',
+    statusText: '处理中',
+    createTime: '2026-04-12 11:20',
+    remark: '充值待确认'
+  },
+  {
+    id: 6,
+    orderNo: 'CZ202604100006',
+    type: 'alipay',
+    typeName: '支付宝',
+    amount: 150.00,
+    payMethod: '支付宝',
+    status: 'failed',
+    statusText: '充值失败',
+    createTime: '2026-04-10 16:45',
+    remark: '支付超时'
+  },
+  {
+    id: 7,
+    orderNo: 'CZ202604050007',
+    type: 'wechat',
+    typeName: '微信支付',
+    amount: 1000.00,
+    payMethod: '微信支付',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-04-05 15:30',
+    remark: '会员充值'
+  },
+  {
+    id: 8,
+    orderNo: 'CZ202603280008',
+    type: 'bank',
+    typeName: '银行卡',
+    amount: 500.00,
+    payMethod: '工商银行储蓄卡',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-03-28 08:00',
+    remark: '工资到账充值'
+  },
+  {
+    id: 9,
+    orderNo: 'CZ202603200009',
+    type: 'activity',
+    typeName: '活动赠送',
+    amount: 50.00,
+    payMethod: '系统发放',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-03-20 12:00',
+    remark: '邀请好友奖励'
+  },
+  {
+    id: 10,
+    orderNo: 'CZ202603150010',
+    type: 'alipay',
+    typeName: '支付宝',
+    amount: 200.00,
+    payMethod: '支付宝',
+    status: 'success',
+    statusText: '充值成功',
+    createTime: '2026-03-15 19:30',
+    remark: '备用金充值'
+  }
+]
+
 export const mockBirthdayGifts = {
   '普通会员': [
     {

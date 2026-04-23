@@ -185,6 +185,24 @@ const frameOut = [
     name: 'memberBirthdayPrivilege',
     meta: { auth: 1, title: '生日特权' },
     component: () => import('@/views/user/MemberBirthdayPrivilege')
+  },
+  {
+    path: '/recharge-records',
+    name: 'rechargeRecords',
+    meta: { auth: 1, title: '充值记录' },
+    component: () => import('@/views/user/RechargeRecords')
+  },
+  {
+    path: '/consume-records',
+    name: 'consumeRecords',
+    meta: { auth: 1, title: '消费记录' },
+    component: () => import('@/views/user/ConsumeRecords')
+  },
+  {
+    path: '/points-detail',
+    name: 'pointsDetail',
+    meta: { auth: 1, title: '积分明细' },
+    component: () => import('@/views/user/PointsDetail')
   }
 ]
 
