@@ -53,7 +53,7 @@
 
       <div class="after-sales-detail__card">
         <div class="after-sales-detail__card-title">处理进度</div>
-        <van-steps :active="detail.detail.steps.length - 1" active-color="#667eea" inactive-color="#c8c9cc">
+        <van-steps :active="detail.detail.steps.length - 1" active-color="#667eea" inactive-color="#c8c9cc" direction="vertical">
           <van-step v-for="(step, index) in detail.detail.steps" :key="index">
             <div class="after-sales-detail__step-content">
               <div class="after-sales-detail__step-status">{{ step.status }}</div>
@@ -263,7 +263,7 @@ export default {
 
 .after-sales-detail__step-content
   text-align left
-  padding 8px 0
+  padding 8px 0 16px 0
 
 .after-sales-detail__step-status
   font-size 14px
@@ -279,4 +279,5 @@ export default {
 .after-sales-detail__step-desc
   font-size 13px
   color #666
+  line-height 1.5
 </style>
