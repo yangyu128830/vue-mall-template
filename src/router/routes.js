@@ -189,19 +189,19 @@ const frameOut = [
   {
     path: '/recharge-records',
     name: 'rechargeRecords',
-    meta: { auth: 1, title: '充值记录' },
+    meta: { auth: 1, title: '充值记录', hasNavBar: true },
     component: () => import('@/views/user/RechargeRecords')
   },
   {
     path: '/consume-records',
     name: 'consumeRecords',
-    meta: { auth: 1, title: '消费记录' },
+    meta: { auth: 1, title: '消费记录', hasNavBar: true },
     component: () => import('@/views/user/ConsumeRecords')
   },
   {
     path: '/points-detail',
     name: 'pointsDetail',
-    meta: { auth: 1, title: '积分明细' },
+    meta: { auth: 1, title: '积分明细', hasNavBar: true },
     component: () => import('@/views/user/PointsDetail')
   }
 ]
