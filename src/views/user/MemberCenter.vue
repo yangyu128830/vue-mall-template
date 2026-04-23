@@ -127,12 +127,14 @@
     >
       <div class="popup-container">
         <div class="popup-header">
-          <div class="popup-header__title">积分中心</div>
+          <div class="popup-header__top">
+            <div class="popup-header__title">积分中心</div>
+            <van-icon name="cross" class="popup-header__close" @click="pointsPopupVisible = false" />
+          </div>
           <div class="popup-header__balance">
             <span class="popup-header__label">当前积分</span>
             <span class="popup-header__value">{{ points }}</span>
           </div>
-          <van-icon name="cross" class="popup-header__close" @click="pointsPopupVisible = false" />
         </div>
 
         <van-tabs v-model="pointsActiveTab" :sticky="true" :offset-top="0">
@@ -208,12 +210,14 @@
     >
       <div class="popup-container">
         <div class="popup-header">
-          <div class="popup-header__title">成长值中心</div>
+          <div class="popup-header__top">
+            <div class="popup-header__title">成长值中心</div>
+            <van-icon name="cross" class="popup-header__close" @click="growthPopupVisible = false" />
+          </div>
           <div class="popup-header__balance">
             <span class="popup-header__label">当前成长值</span>
             <span class="popup-header__value">{{ growth }}</span>
           </div>
-          <van-icon name="cross" class="popup-header__close" @click="growthPopupVisible = false" />
         </div>
 
         <van-tabs v-model="growthActiveTab" :sticky="true" :offset-top="0">
@@ -329,12 +333,14 @@
     >
       <div class="popup-container">
         <div class="popup-header">
-          <div class="popup-header__title">余额中心</div>
+          <div class="popup-header__top">
+            <div class="popup-header__title">余额中心</div>
+            <van-icon name="cross" class="popup-header__close" @click="balancePopupVisible = false" />
+          </div>
           <div class="popup-header__balance">
             <span class="popup-header__label">当前余额</span>
             <span class="popup-header__value">¥{{ balance }}</span>
           </div>
-          <van-icon name="cross" class="popup-header__close" @click="balancePopupVisible = false" />
         </div>
 
         <van-tabs v-model="balanceActiveTab" :sticky="true" :offset-top="0">
@@ -644,6 +650,17 @@ export default {
     flex-direction column
     align-items center
     flex 1
+    padding 8px
+    border-radius 12px
+    cursor pointer
+    transition all 0.3s ease
+
+    &:hover
+      background rgba(255, 255, 255, 0.2)
+      transform scale(1.05)
+
+    &:active
+      transform scale(0.98)
 
   &__value
     font-size 20px
@@ -803,39 +820,46 @@ export default {
 .popup-header
   background white
   padding 16px
-  position relative
   display flex
-  align-items center
-  justify-content space-between
+  flex-direction column
+  gap 12px
   border-bottom 1px solid #f0f0f0
+
+  &__top
+    display flex
+    justify-content space-between
+    align-items center
 
   &__title
     font-size 18px
     font-weight 700
     color #333
 
+  &__close
+    font-size 20px
+    color #999
+    cursor pointer
+    transition color 0.3s ease
+
+    &:hover
+      color #333
+
   &__balance
     display flex
     align-items baseline
     gap 4px
+    padding 8px 12px
+    background #fff5f5
+    border-radius 8px
 
   &__label
     font-size 12px
     color #999
 
   &__value
-    font-size 20px
+    font-size 24px
     font-weight 700
     color #ff6b6b
-
-  &__close
-    position absolute
-    right 16px
-    top 50%
-    transform translateY(-50%)
-    font-size 20px
-    color #999
-    cursor pointer
 
 .points-records
   padding 12px
