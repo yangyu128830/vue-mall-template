@@ -2,7 +2,7 @@
   <div class="layout" :class="getThemeName">
     <!-- 顶栏 -->
     <van-nav-bar
-      v-if="isTableNav"
+      v-if="showTopNav"
       left-arrow
       left-text="返回"
       class="app-nav-bar"
@@ -19,7 +19,7 @@
       </keep-alive>
     </transition>
     <!-- 底栏 -->
-    <van-tabbar v-if="!isTableNav" route class="app-tab-bar">
+    <van-tabbar v-if="showBottomNav" route class="app-tab-bar">
       <van-tabbar-item to="/home" icon="home-o">{{ $t('layout.home') }}</van-tabbar-item>
       <van-tabbar-item to="/sort" icon="apps-o">{{ $t('layout.sort') }}</van-tabbar-item>
       <van-tabbar-item to="/discount" icon="fire-o">51提前优惠</van-tabbar-item>
@@ -46,11 +46,17 @@ export default {
       'cache',
       'totalUnread'
     ]),
-    isTableNav() {
+    showTopNav() {
       const currentPath = this.$route.name
       const tablePaths = this.cache.map(item => item.toLowerCase())
       const hasNavBar = this.$route.meta.hasNavBar
       return tablePaths.indexOf(currentPath) === -1 && !hasNavBar
+    },
+    showBottomNav() {
+      const currentPath = this.$route.name
+      const tablePaths = this.cache.map(item => item.toLowerCase())
+      const hasNavBar = this.$route.meta.hasNavBar
+      return tablePaths.indexOf(currentPath) !== -1 && !hasNavBar
     },
     getThemeName() {
       return `theme--${this.theme}`
