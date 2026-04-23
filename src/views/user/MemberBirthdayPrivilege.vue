@@ -12,7 +12,9 @@
 
     <div v-if="!isBirthdayMonth" class="birthday-countdown">
       <div class="birthday-countdown__title">
-        <van-icon name="cake-o" size="24" color="#f093fb" />
+        <div class="birthday-countdown__title-icon" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%)">
+          <van-icon name="cake-o" size="24" color="#f093fb" />
+        </div>
         <span>距离您的生日还有</span>
       </div>
       <div class="birthday-countdown__timer">
@@ -51,7 +53,9 @@
     <div class="birthday-section">
       <div class="birthday-section__header">
         <div class="birthday-section__title">
-          <van-icon name="star-o" size="18" color="#f093fb" />
+          <div class="birthday-section__title-icon" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)">
+            <van-icon name="star-o" size="18" color="#f093fb" />
+          </div>
           <span>您的专属生日礼包</span>
         </div>
         <div class="birthday-section__more">根据您的会员等级发放</div>
@@ -81,7 +85,7 @@
             领取
           </van-button>
           <span v-else-if="gift.claimed" class="birthday-gift-card__claimed">
-            <van-icon name="checked" size="16" color="#07c160" />
+            <van-icon name="checked" size="14" color="#07c160" />
             已领取
           </span>
           <span v-else class="birthday-gift-card__pending">
@@ -94,7 +98,9 @@
     <div class="birthday-section">
       <div class="birthday-section__header">
         <div class="birthday-section__title">
-          <van-icon name="heart-o" size="18" color="#ff6b6b" />
+          <div class="birthday-section__title-icon" style="background: linear-gradient(135deg, #ffe0e0 0%, #ffb3b3 100%)">
+            <van-icon name="heart-o" size="18" color="#ff6b6b" />
+          </div>
           <span>根据您的喜好推荐</span>
         </div>
         <div class="birthday-section__more">基于您的浏览和购买历史</div>
@@ -162,7 +168,9 @@
     <div class="birthday-section">
       <div class="birthday-section__header">
         <div class="birthday-section__title">
-          <van-icon name="gift" size="18" color="#ffd700" />
+          <div class="birthday-section__title-icon" style="background: linear-gradient(135deg, #fffacd 0%, #ffd700 100%)">
+            <van-icon name="gift" size="18" color="#ffd700" />
+          </div>
           <span>更多生日福利</span>
         </div>
       </div>
@@ -185,43 +193,89 @@
     <div class="birthday-section">
       <div class="birthday-section__header">
         <div class="birthday-section__title">
-          <van-icon name="medal" size="18" color="#ffd700" />
+          <div class="birthday-section__title-icon" style="background: linear-gradient(135deg, #fffacd 0%, #ffd700 100%)">
+            <van-icon name="medal" size="18" color="#ffd700" />
+          </div>
           <span>各等级生日特权对比</span>
         </div>
       </div>
-      <div class="level-benefits">
+      
+      <div class="level-summary">
         <div
           v-for="(level, index) in levelBirthdayBenefits"
           :key="level.name"
-          class="level-benefits__item"
-          :class="{ 'level-benefits__item--current': level.name === currentLevel }"
+          class="level-summary__item"
+          :class="{ 'level-summary__item--current': level.name === currentLevel }"
         >
-          <div class="level-benefits__header">
-            <div class="level-benefits__rank" :style="{ background: level.color }">
-              {{ index + 1 }}
-            </div>
-            <div class="level-benefits__name" :style="{ color: level.color }">
-              {{ level.name }}
+          <div class="level-summary__icon" :style="{ background: level.gradient }">
+            <span class="level-summary__rank">{{ index + 1 }}</span>
+          </div>
+          <div class="level-summary__info">
+            <div class="level-summary__name" :style="{ color: level.color }">{{ level.name }}</div>
+            <div class="level-summary__count">
+              <van-icon name="gift-o" size="12" color="#999" />
+              <span>{{ level.benefits.length }}项专属权益</span>
             </div>
           </div>
-          <div class="level-benefits__list">
-            <div
-              v-for="(benefit, idx) in level.benefits"
-              :key="idx"
-              class="level-benefits__benefit"
-            >
-              <van-icon name="checked" size="12" color="#07c160" />
-              <span>{{ benefit }}</span>
-            </div>
-          </div>
+          <van-icon name="arrow" size="16" color="#ccc" />
         </div>
       </div>
+
+      <div class="birthday-section__header" style="margin-top: 20px;">
+        <div class="birthday-section__title">
+          <div class="birthday-section__title-icon" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)">
+            <van-icon name="info-o" size="18" color="#667eea" />
+          </div>
+          <span>各等级权益详情</span>
+        </div>
+      </div>
+      
+      <van-collapse v-model="activeCollapse">
+        <van-collapse-item
+          v-for="(level, index) in levelBirthdayBenefits"
+          :key="level.name"
+          :name="level.name"
+          :title="level.name"
+          :value="level.benefits.length + '项权益'"
+          :icon="level.name === currentLevel ? 'medal' : ''"
+        >
+          <div class="level-detail">
+            <div class="level-detail__info">
+              <div class="level-detail__info-item">
+                <van-icon name="medal" size="14" color="#ffd700" />
+                <span>会员等级：{{ level.name }}</span>
+              </div>
+              <div class="level-detail__info-item">
+                <van-icon name="gift-o" size="14" color="#f093fb" />
+                <span>生日特权数量：{{ level.benefits.length }}项</span>
+              </div>
+              <div class="level-detail__info-item">
+                <van-icon name="chart-trending-o" size="14" color="#667eea" />
+                <span>等级排名：第 {{ index + 1 }} 档</span>
+              </div>
+            </div>
+            <div class="level-detail__benefits">
+              <div class="level-detail__benefits-title">专属生日特权：</div>
+              <div class="level-detail__benefits-list">
+                <div
+                  v-for="(benefit, idx) in level.benefits"
+                  :key="idx"
+                  class="level-detail__benefits-item"
+                >
+                  <van-icon name="checked" size="12" color="#07c160" />
+                  <span>{{ benefit }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </van-collapse-item>
+      </van-collapse>
     </div>
   </div>
 </template>
 
 <script>
-import { Icon, Image, Button, Grid, GridItem, Tag, Toast } from 'vant'
+import { Icon, Image, Button, Grid, GridItem, Tag, Collapse, CollapseItem, Toast } from 'vant'
 
 export default {
   name: 'MemberBirthdayPrivilege',
@@ -231,12 +285,15 @@ export default {
     [Button.name]: Button,
     [Grid.name]: Grid,
     [GridItem.name]: GridItem,
-    [Tag.name]: Tag
+    [Tag.name]: Tag,
+    [Collapse.name]: Collapse,
+    [CollapseItem.name]: CollapseItem
   },
   data() {
     return {
       currentLevel: '黄金会员',
       userBirthday: '01-15',
+      activeCollapse: ['黄金会员'],
       countdown: {
         days: '00',
         hours: '00',
@@ -372,6 +429,7 @@ export default {
         {
           name: '普通会员',
           color: '#8B4513',
+          gradient: 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)',
           benefits: [
             '生日当月购物双倍积分',
             '满99减10元生日优惠券'
@@ -380,6 +438,7 @@ export default {
         {
           name: '白银会员',
           color: '#C0C0C0',
+          gradient: 'linear-gradient(135deg, #C0C0C0 0%, #DCDCDC 100%)',
           benefits: [
             '生日当月购物2.5倍积分',
             '满199减20元生日优惠券',
@@ -389,6 +448,7 @@ export default {
         {
           name: '黄金会员',
           color: '#FFD700',
+          gradient: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
           benefits: [
             '生日当月购物3倍积分',
             '满299减50元生日优惠券',
@@ -399,6 +459,7 @@ export default {
         {
           name: '铂金会员',
           color: '#E5E4E2',
+          gradient: 'linear-gradient(135deg, #E5E4E2 0%, #C9C0BB 100%)',
           benefits: [
             '生日当月购物4倍积分',
             '满499减100元生日优惠券',
@@ -410,6 +471,7 @@ export default {
         {
           name: '钻石会员',
           color: '#B9F2FF',
+          gradient: 'linear-gradient(135deg, #B9F2FF 0%, #87CEEB 100%)',
           benefits: [
             '生日当月购物5倍积分',
             '满699减150元生日优惠券',
@@ -421,6 +483,7 @@ export default {
         {
           name: '皇冠会员',
           color: '#FFD700',
+          gradient: 'linear-gradient(135deg, #FFD700 0%, #FF8C00 100%)',
           benefits: [
             '生日当月购物10倍积分',
             '满999减200元生日优惠券',
@@ -553,11 +616,19 @@ export default {
     display flex
     align-items center
     justify-content center
-    gap 8px
+    gap 10px
     font-size 16px
     font-weight 600
     color #333
     margin-bottom 16px
+
+  &__title-icon
+    width 36px
+    height 36px
+    border-radius 10px
+    display flex
+    align-items center
+    justify-content center
 
   &__timer
     display flex
@@ -629,20 +700,46 @@ export default {
   margin 12px
   border-radius 16px
   padding 16px
+  box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
+  transition box-shadow 0.3s ease
+
+  &:hover
+    box-shadow 0 4px 20px rgba(102, 126, 234, 0.1)
 
   &__header
     display flex
     justify-content space-between
     align-items center
-    margin-bottom 12px
+    margin-bottom 16px
 
   &__title
     display flex
     align-items center
-    gap 6px
+    gap 10px
     font-size 15px
     font-weight 700
     color #333
+    position relative
+    padding-left 12px
+
+    &:before
+      content ''
+      position absolute
+      left 0
+      top 50%
+      transform translateY(-50%)
+      width 4px
+      height 14px
+      background linear-gradient(180deg, #667eea 0%, #764ba2 100%)
+      border-radius 2px
+
+  &__title-icon
+    width 36px
+    height 36px
+    border-radius 10px
+    display flex
+    align-items center
+    justify-content center
 
   &__more
     font-size 11px
@@ -660,12 +757,14 @@ export default {
   background #f8f9fa
   border-radius 12px
   transition all 0.3s ease
-
-  &:hover
-    transform translateX(4px)
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
 
   &--claimed
     opacity 0.6
+
+  &:hover
+    transform translateX(4px)
+    box-shadow 0 4px 12px rgba(240, 147, 251, 0.1)
 
   &__image
     width 72px
@@ -756,9 +855,11 @@ export default {
   border-radius 12px
   cursor pointer
   transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
 
   &:hover
     box-shadow 0 4px 16px rgba(240, 147, 251, 0.15)
+    transform translateY(-2px)
 
   &__image
     width 100px
@@ -881,55 +982,108 @@ export default {
     font-size 10px
     color #999
 
-.level-benefits
+.level-summary
   display flex
   flex-direction column
-  gap 12px
+  gap 8px
 
-.level-benefits__item
+.level-summary__item
+  display flex
+  align-items center
   padding 12px
   background #f8f9fa
   border-radius 12px
   transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
+  cursor pointer
 
   &--current
-    box-shadow 0 2px 12px rgba(240, 147, 251, 0.2)
-    border 2px solid #f093fb
+    background linear-gradient(135deg, #fffdf0 0%, #fffde7 100%)
+    box-shadow 0 4px 16px rgba(255, 215, 0, 0.25)
+    border 2px solid #FFD700
 
-  &__header
-    display flex
-    align-items center
-    margin-bottom 12px
+    &:hover
+      box-shadow 0 6px 20px rgba(255, 215, 0, 0.35)
 
-  &__rank
-    width 28px
-    height 28px
+  &:hover
+    transform translateX(4px)
+    box-shadow 0 4px 12px rgba(102, 126, 234, 0.1)
+
+  &__icon
+    width 40px
+    height 40px
     border-radius 50%
     display flex
     align-items center
     justify-content center
-    font-size 14px
+    flex-shrink 0
+    box-shadow 0 2px 8px rgba(0, 0, 0, 0.1)
+
+    .level-summary__item--current &
+      box-shadow 0 4px 12px rgba(255, 215, 0, 0.3)
+
+  &__rank
+    font-size 18px
     font-weight 700
     color white
-    flex-shrink 0
+
+  &__info
+    flex 1
+    margin-left 12px
 
   &__name
     font-size 15px
     font-weight 700
-    margin-left 12px
+    margin-bottom 2px
 
-  &__list
+  &__count
+    display flex
+    align-items center
+    gap 4px
+    font-size 11px
+    color #999
+
+.level-detail
+  padding 8px 0
+
+  &__info
+    margin-bottom 12px
+    padding 12px
+    background #f8f9fa
+    border-radius 10px
+
+  &__info-item
+    display flex
+    align-items center
+    gap 8px
+    font-size 13px
+    color #666
+    margin-bottom 8px
+
+    &:last-child
+      margin-bottom 0
+
+  &__benefits
+    padding 0 4px
+
+  &__benefits-title
+    font-size 13px
+    font-weight 600
+    color #333
+    margin-bottom 8px
+
+  &__benefits-list
     display flex
     flex-wrap wrap
     gap 8px
 
-  &__benefit
+  &__benefits-item
     display flex
     align-items center
     gap 6px
     font-size 12px
     color #666
-    background white
-    padding 6px 12px
+    background #f0f9ff
+    padding 6px 10px
     border-radius 8px
 </style>

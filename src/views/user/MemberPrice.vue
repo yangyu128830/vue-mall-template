@@ -16,7 +16,9 @@
           <div class="price-section">
             <div class="price-section__header">
               <div class="price-section__title">
-                <van-icon name="price-tag" size="18" color="#ff6b6b" />
+                <div class="price-section__title-icon" style="background: linear-gradient(135deg, #ffe0e0 0%, #ffb3b3 100%)">
+                  <van-icon name="price-tag" size="18" color="#ff6b6b" />
+                </div>
                 <span>会员专属折扣价</span>
               </div>
               <div class="price-section__filter">
@@ -73,7 +75,9 @@
           <div class="price-section">
             <div class="price-section__header">
               <div class="price-section__title">
-                <van-icon name="new" size="18" color="#ffd700" />
+                <div class="price-section__title-icon" style="background: linear-gradient(135deg, #fffacd 0%, #ffd700 100%)">
+                  <van-icon name="new" size="18" color="#ffd700" />
+                </div>
                 <span>会员提前购</span>
               </div>
               <div class="price-section__desc">会员专享，快人一步购买新品</div>
@@ -98,7 +102,9 @@
 
             <div class="price-section__header" style="margin-top: 20px;">
               <div class="price-section__title">
-                <van-icon name="fire" size="18" color="#ff6b6b" />
+                <div class="price-section__title-icon" style="background: linear-gradient(135deg, #ffe0e0 0%, #ffb3b3 100%)">
+                  <van-icon name="fire" size="18" color="#ff6b6b" />
+                </div>
                 <span>即将发售</span>
               </div>
               <van-tag type="danger" round size="mini">
@@ -170,38 +176,91 @@
           <div class="price-section">
             <div class="price-section__header">
               <div class="price-section__title">
-                <van-icon name="medal" size="18" color="#ffd700" />
+                <div class="price-section__title-icon" style="background: linear-gradient(135deg, #fffacd 0%, #ffd700 100%)">
+                  <van-icon name="medal" size="18" color="#ffd700" />
+                </div>
                 <span>各等级折扣对比</span>
               </div>
             </div>
-            <div class="level-comparison">
+            
+            <div class="level-summary">
               <div
                 v-for="(level, index) in levelDiscounts"
                 :key="level.name"
-                class="level-comparison__item"
-                :class="{ 'level-comparison__item--current': level.name === currentLevel }"
+                class="level-summary__item"
+                :class="{ 'level-summary__item--current': level.name === currentLevel }"
               >
-                <div class="level-comparison__rank" :style="{ background: level.color }">
-                  {{ index + 1 }}
+                <div class="level-summary__icon" :style="{ background: level.gradient }">
+                  <span class="level-summary__rank">{{ index + 1 }}</span>
                 </div>
-                <div class="level-comparison__info">
-                  <div class="level-comparison__name" :style="{ color: level.color }">
-                    {{ level.name }}
-                  </div>
-                  <div class="level-comparison__condition">
+                <div class="level-summary__info">
+                  <div class="level-summary__name" :style="{ color: level.color }">{{ level.name }}</div>
+                  <div class="level-summary__growth">
                     成长值：{{ level.minGrowth }}{{ level.maxGrowth === 999999 ? '+∞' : '-' + level.maxGrowth }}
                   </div>
                 </div>
-                <div class="level-comparison__discount">
-                  <div class="level-comparison__discount-value">{{ level.discount }}</div>
-                  <div class="level-comparison__discount-label">专属折扣</div>
+                <div class="level-summary__discount">
+                  <span class="level-summary__discount-value">{{ level.discount }}</span>
+                  <span class="level-summary__discount-label">专属折扣</span>
                 </div>
               </div>
             </div>
 
             <div class="price-section__header" style="margin-top: 20px;">
               <div class="price-section__title">
-                <van-icon name="chart-trending-o" size="18" color="#667eea" />
+                <div class="price-section__title-icon" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)">
+                  <van-icon name="info-o" size="18" color="#667eea" />
+                </div>
+                <span>各等级权益详情</span>
+              </div>
+            </div>
+            
+            <van-collapse v-model="activeCollapse">
+              <van-collapse-item
+                v-for="(level, index) in levelDiscounts"
+                :key="level.name"
+                :name="level.name"
+                :title="level.name"
+                :value="level.discount"
+                :icon="level.name === currentLevel ? 'medal' : ''"
+              >
+                <div class="level-detail">
+                  <div class="level-detail__info">
+                    <div class="level-detail__info-item">
+                      <van-icon name="growth" size="14" color="#667eea" />
+                      <span>成长值范围：{{ level.minGrowth }}{{ level.maxGrowth === 999999 ? ' ~ +∞' : ' ~ ' + level.maxGrowth }}</span>
+                    </div>
+                    <div class="level-detail__info-item">
+                      <van-icon name="price-tag" size="14" color="#ff6b6b" />
+                      <span>购物折扣：{{ level.discount }}</span>
+                    </div>
+                    <div class="level-detail__info-item">
+                      <van-icon name="clock-o" size="14" color="#ffd700" />
+                      <span>提前购买：{{ getAdvanceHours(level.name) }}小时</span>
+                    </div>
+                  </div>
+                  <div class="level-detail__benefits">
+                    <div class="level-detail__benefits-title">专属权益：</div>
+                    <div class="level-detail__benefits-list">
+                      <div
+                        v-for="(benefit, idx) in getLevelBenefits(level.name)"
+                        :key="idx"
+                        class="level-detail__benefits-item"
+                      >
+                        <van-icon name="checked" size="12" color="#07c160" />
+                        <span>{{ benefit }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </van-collapse-item>
+            </van-collapse>
+
+            <div class="price-section__header" style="margin-top: 20px;">
+              <div class="price-section__title">
+                <div class="price-section__title-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                  <van-icon name="chart-trending-o" size="18" color="white" />
+                </div>
                 <span>升级省钱攻略</span>
               </div>
             </div>
@@ -242,7 +301,7 @@
 </template>
 
 <script>
-import { Icon, Image, Button, Tabs, Tab, Tag, DropdownMenu, DropdownItem, Toast } from 'vant'
+import { Icon, Image, Button, Tabs, Tab, Tag, DropdownMenu, DropdownItem, Collapse, CollapseItem, Toast } from 'vant'
 
 export default {
   name: 'MemberPrice',
@@ -254,12 +313,15 @@ export default {
     [Tab.name]: Tab,
     [Tag.name]: Tag,
     [DropdownMenu.name]: DropdownMenu,
-    [DropdownItem.name]: DropdownItem
+    [DropdownItem.name]: DropdownItem,
+    [Collapse.name]: Collapse,
+    [CollapseItem.name]: CollapseItem
   },
   data() {
     return {
       currentLevel: '黄金会员',
       activeTab: 0,
+      activeCollapse: ['黄金会员'],
       sortType: 0,
       sortOptions: [
         { text: '综合排序', value: 0 },
@@ -395,6 +457,7 @@ export default {
         {
           name: '普通会员',
           color: '#8B4513',
+          gradient: 'linear-gradient(135deg, #8B4513 0%, #A0522D 100%)',
           minGrowth: 0,
           maxGrowth: 99,
           discount: '9.8折'
@@ -402,6 +465,7 @@ export default {
         {
           name: '白银会员',
           color: '#C0C0C0',
+          gradient: 'linear-gradient(135deg, #C0C0C0 0%, #DCDCDC 100%)',
           minGrowth: 100,
           maxGrowth: 499,
           discount: '9.5折'
@@ -409,6 +473,7 @@ export default {
         {
           name: '黄金会员',
           color: '#FFD700',
+          gradient: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
           minGrowth: 500,
           maxGrowth: 1999,
           discount: '9折'
@@ -416,6 +481,7 @@ export default {
         {
           name: '铂金会员',
           color: '#E5E4E2',
+          gradient: 'linear-gradient(135deg, #E5E4E2 0%, #C9C0BB 100%)',
           minGrowth: 2000,
           maxGrowth: 4999,
           discount: '8.7折'
@@ -423,6 +489,7 @@ export default {
         {
           name: '钻石会员',
           color: '#B9F2FF',
+          gradient: 'linear-gradient(135deg, #B9F2FF 0%, #87CEEB 100%)',
           minGrowth: 5000,
           maxGrowth: 9999,
           discount: '8.5折'
@@ -430,6 +497,7 @@ export default {
         {
           name: '皇冠会员',
           color: '#FFD700',
+          gradient: 'linear-gradient(135deg, #FFD700 0%, #FF8C00 100%)',
           minGrowth: 10000,
           maxGrowth: 999999,
           discount: '8折'
@@ -462,6 +530,74 @@ export default {
     }
   },
   methods: {
+    getAdvanceHours(levelName) {
+      const hours = {
+        '普通会员': 0,
+        '白银会员': 2,
+        '黄金会员': 6,
+        '铂金会员': 12,
+        '钻石会员': 24,
+        '皇冠会员': 48
+      }
+      return hours[levelName] || 0
+    },
+    getLevelBenefits(levelName) {
+      const benefits = {
+        '普通会员': [
+          '基础购物折扣9.8折',
+          '每日签到获得5成长值',
+          '评价商品获得10成长值',
+          '基础客服服务'
+        ],
+        '白银会员': [
+          '购物折扣9.5折',
+          '每日签到获得8成长值',
+          '评价商品获得15成长值',
+          '连续签到额外奖励',
+          '提前2小时购买新品'
+        ],
+        '黄金会员': [
+          '购物折扣9折',
+          '每日签到获得10成长值',
+          '评价商品获得20成长值',
+          '生日礼包权益',
+          '提前6小时购买新品',
+          '优先客服通道'
+        ],
+        '铂金会员': [
+          '购物折扣8.7折',
+          '每日签到获得12成长值',
+          '评价商品获得25成长值',
+          '豪华生日礼包',
+          '提前12小时购买新品',
+          '专属客服经理',
+          '会员专属限量新品'
+        ],
+        '钻石会员': [
+          '购物折扣8.5折',
+          '每日签到获得15成长值',
+          '评价商品获得30成长值',
+          '钻石生日礼盒',
+          '提前24小时购买新品',
+          '专属客服经理全天候服务',
+          '新品内测体验资格',
+          '年度VIP礼盒'
+        ],
+        '皇冠会员': [
+          '购物折扣8折',
+          '每日签到获得20成长值',
+          '评价商品获得50成长值',
+          '至尊生日礼盒',
+          '提前48小时购买新品',
+          '专属客服经理24小时服务',
+          '优先新品内测资格',
+          '年度VIP礼盒优先选择权',
+          '专属定制礼品',
+          '邀请参加线下活动'
+        ]
+      }
+      return benefits[levelName] || []
+    },
     canPurchaseEarly(product) {
       const levelOrder = ['普通会员', '白银会员', '黄金会员', '铂金会员', '钻石会员', '皇冠会员']
       const currentIndex = levelOrder.indexOf(this.currentLevel)
@@ -545,18 +681,39 @@ export default {
     display flex
     justify-content space-between
     align-items center
-    margin-bottom 12px
+    margin-bottom 16px
 
   &__title
     display flex
     align-items center
-    gap 6px
+    gap 10px
     font-size 15px
     font-weight 700
     color #333
+    position relative
+    padding-left 12px
+
+    &:before
+      content ''
+      position absolute
+      left 0
+      top 50%
+      transform translateY(-50%)
+      width 4px
+      height 14px
+      background linear-gradient(180deg, #667eea 0%, #764ba2 100%)
+      border-radius 2px
+
+  &__title-icon
+    width 36px
+    height 36px
+    border-radius 10px
+    display flex
+    align-items center
+    justify-content center
 
   &__desc
-    font-size 12px
+    font-size 11px
     color #999
 
 .price-products
@@ -572,9 +729,11 @@ export default {
   border-radius 12px
   cursor pointer
   transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
 
   &:hover
     box-shadow 0 4px 16px rgba(102, 126, 234, 0.15)
+    transform translateY(-2px)
 
   &__image
     width 100px
@@ -728,6 +887,12 @@ export default {
   padding 12px
   background white
   border-radius 12px
+  transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
+
+  &:hover
+    box-shadow 0 4px 12px rgba(102, 126, 234, 0.1)
+    transform translateY(-2px)
 
   &__image
     width 100px
@@ -840,65 +1005,133 @@ export default {
     &--locked
       opacity 0.5
 
-.level-comparison
+.level-summary
   display flex
   flex-direction column
   gap 8px
 
-.level-comparison__item
+.level-summary__item
   display flex
   align-items center
   padding 12px
-  background white
+  background #f8f9fa
   border-radius 12px
   transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
 
   &--current
-    box-shadow 0 2px 12px rgba(102, 126, 234, 0.2)
-    border 2px solid #667eea
+    background linear-gradient(135deg, #fffdf0 0%, #fffde7 100%)
+    box-shadow 0 4px 16px rgba(255, 215, 0, 0.25)
+    border 2px solid #FFD700
 
-  &__rank
-    width 28px
-    height 28px
+    &:hover
+      box-shadow 0 6px 20px rgba(255, 215, 0, 0.35)
+
+  &:hover
+    transform translateX(4px)
+    box-shadow 0 4px 12px rgba(102, 126, 234, 0.1)
+
+  &__icon
+    width 40px
+    height 40px
     border-radius 50%
     display flex
     align-items center
     justify-content center
-    font-size 14px
+    flex-shrink 0
+    box-shadow 0 2px 8px rgba(0, 0, 0, 0.1)
+
+    .level-summary__item--current &
+      box-shadow 0 4px 12px rgba(255, 215, 0, 0.3)
+
+  &__rank
+    font-size 18px
     font-weight 700
     color white
-    flex-shrink 0
 
   &__info
     flex 1
     margin-left 12px
 
   &__name
-    font-size 14px
-    font-weight 600
+    font-size 15px
+    font-weight 700
     margin-bottom 2px
 
-  &__condition
+  &__growth
     font-size 11px
     color #999
 
   &__discount
     display flex
     flex-direction column
-    align-items center
+    align-items flex-end
     padding 8px 12px
-    background #f8f9fa
-    border-radius 8px
+    background linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%)
+    border-radius 10px
+
+    .level-summary__item--current &
+      background linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%)
 
   &__discount-value
-    font-size 16px
+    font-size 18px
     font-weight 700
     color #ff6b6b
 
+    .level-summary__item--current &
+      color #ff8c00
+
   &__discount-label
     font-size 10px
-    color #999
-    margin-top 2px
+    color #ff6b6b
+    opacity 0.8
+
+    .level-summary__item--current &
+      color #ff8c00
+
+.level-detail
+  padding 8px 0
+
+  &__info
+    margin-bottom 12px
+    padding 12px
+    background #f8f9fa
+    border-radius 10px
+
+  &__info-item
+    display flex
+    align-items center
+    gap 8px
+    font-size 13px
+    color #666
+    margin-bottom 8px
+
+    &:last-child
+      margin-bottom 0
+
+  &__benefits
+    padding 0 4px
+
+  &__benefits-title
+    font-size 13px
+    font-weight 600
+    color #333
+    margin-bottom 8px
+
+  &__benefits-list
+    display flex
+    flex-wrap wrap
+    gap 8px
+
+  &__benefits-item
+    display flex
+    align-items center
+    gap 6px
+    font-size 12px
+    color #666
+    background #f0f9ff
+    padding 6px 10px
+    border-radius 8px
 
 .upgrade-guide
   display flex
@@ -911,6 +1144,11 @@ export default {
   padding 12px
   background white
   border-radius 12px
+  transition all 0.3s ease
+
+  &:hover
+    transform translateX(4px)
+    box-shadow 0 4px 12px rgba(102, 126, 234, 0.1)
 
   &__icon
     width 48px

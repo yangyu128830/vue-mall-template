@@ -17,7 +17,9 @@
     <div class="gift-section">
       <div class="gift-section__header">
         <div class="gift-section__title">
-          <van-icon name="coupon" size="18" color="#ff6b6b" />
+          <div class="gift-section__title-icon" style="background: linear-gradient(135deg, #ffe0e0 0%, #ffb3b3 100%)">
+            <van-icon name="coupon" size="18" color="#ff6b6b" />
+          </div>
           <span>专属优惠券</span>
         </div>
         <div class="gift-section__more">会员等级越高，优惠券面额越大</div>
@@ -60,6 +62,7 @@
               立即领取
             </van-button>
             <span v-else-if="coupon.claimed" class="gift-coupon__claimed">
+              <van-icon name="checked" size="14" color="#07c160" />
               已领取
             </span>
             <span v-else class="gift-coupon__locked">
@@ -73,7 +76,9 @@
     <div class="gift-section">
       <div class="gift-section__header">
         <div class="gift-section__title">
-          <van-icon name="gold-coin-o" size="18" color="#ffd700" />
+          <div class="gift-section__title-icon" style="background: linear-gradient(135deg, #fffacd 0%, #ffd700 100%)">
+            <van-icon name="gold-coin-o" size="18" color="#ffd700" />
+          </div>
           <span>现金红包</span>
         </div>
         <div class="gift-section__more">红包直接存入余额</div>
@@ -121,7 +126,9 @@
     <div class="gift-section">
       <div class="gift-section__header">
         <div class="gift-section__title">
-          <van-icon name="balance-pay" size="18" color="#4facfe" />
+          <div class="gift-section__title-icon" style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)">
+            <van-icon name="balance-pay" size="18" color="#667eea" />
+          </div>
           <span>现金领取</span>
         </div>
         <div class="gift-section__more">完成任务即可领取</div>
@@ -160,6 +167,7 @@
               领取
             </van-button>
             <span v-else-if="task.claimed" class="gift-cash-task__claimed">
+              <van-icon name="checked" size="12" color="#07c160" />
               已领取
             </span>
             <span v-else class="gift-cash-task__pending">
@@ -173,7 +181,9 @@
     <div class="gift-section">
       <div class="gift-section__header">
         <div class="gift-section__title">
-          <van-icon name="star-o" size="18" color="#f093fb" />
+          <div class="gift-section__title-icon" style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%)">
+            <van-icon name="star-o" size="18" color="#f093fb" />
+          </div>
           <span>更多福利</span>
         </div>
       </div>
@@ -477,20 +487,46 @@ export default {
   margin 12px
   border-radius 16px
   padding 16px
+  box-shadow 0 2px 12px rgba(0, 0, 0, 0.04)
+  transition box-shadow 0.3s ease
+
+  &:hover
+    box-shadow 0 4px 20px rgba(102, 126, 234, 0.1)
 
   &__header
     display flex
     justify-content space-between
     align-items center
-    margin-bottom 12px
+    margin-bottom 16px
 
   &__title
     display flex
     align-items center
-    gap 6px
+    gap 10px
     font-size 15px
     font-weight 700
     color #333
+    position relative
+    padding-left 12px
+
+    &:before
+      content ''
+      position absolute
+      left 0
+      top 50%
+      transform translateY(-50%)
+      width 4px
+      height 14px
+      background linear-gradient(180deg, #667eea 0%, #764ba2 100%)
+      border-radius 2px
+
+  &__title-icon
+    width 36px
+    height 36px
+    border-radius 10px
+    display flex
+    align-items center
+    justify-content center
 
   &__more
     font-size 11px
@@ -507,14 +543,28 @@ export default {
   overflow hidden
   position relative
   background linear-gradient(135deg, #fff5f5 0%, #ffe0e0 100%)
+  box-shadow 0 2px 8px rgba(255, 107, 107, 0.1)
+  transition all 0.3s ease
+
+  &:hover
+    transform translateY(-2px)
+    box-shadow 0 4px 16px rgba(255, 107, 107, 0.15)
 
   &--claimed
     filter grayscale(50%)
     opacity 0.7
 
+    &:hover
+      transform none
+      box-shadow 0 2px 8px rgba(255, 107, 107, 0.1)
+
   &--locked
     filter grayscale(80%)
     opacity 0.6
+
+    &:hover
+      transform none
+      box-shadow 0 2px 8px rgba(255, 107, 107, 0.1)
 
   &__left
     padding 16px 12px
@@ -590,6 +640,9 @@ export default {
     border none
 
   &__claimed
+    display flex
+    align-items center
+    gap 4px
     font-size 14px
     color #07c160
     font-weight 500
@@ -611,17 +664,29 @@ export default {
   border-radius 12px
   cursor pointer
   transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(255, 107, 107, 0.1)
 
   &:hover
     transform translateX(4px)
+    box-shadow 0 4px 16px rgba(255, 107, 107, 0.15)
 
   &--claimed
     opacity 0.6
     background #f5f5f5
+    box-shadow none
+
+    &:hover
+      transform none
+      box-shadow none
 
   &--locked
     opacity 0.5
     background #f0f0f0
+    box-shadow none
+
+    &:hover
+      transform none
+      box-shadow none
 
   &__icon
     width 56px
@@ -657,6 +722,12 @@ export default {
   padding 12px
   background #f8f9fa
   border-radius 12px
+  transition all 0.3s ease
+  box-shadow 0 2px 8px rgba(0, 0, 0, 0.04)
+
+  &:hover
+    background #f0f2f5
+    box-shadow 0 4px 12px rgba(0, 0, 0, 0.08)
 
   &__icon
     width 48px
@@ -708,6 +779,9 @@ export default {
     margin-bottom 8px
 
   &__claimed
+    display flex
+    align-items center
+    gap 4px
     font-size 12px
     color #07c160
     font-weight 500
@@ -715,6 +789,10 @@ export default {
   &__pending
     font-size 12px
     color #999
+
+  &__btn
+    background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+    border none
 
 .gift-benefits-grid
   >>>.van-grid-item__content
