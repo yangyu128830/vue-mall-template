@@ -517,12 +517,14 @@ export default {
       }
     },
     goToBill(type) {
-      const names = {
-        recharge: '充值记录',
-        consume: '消费记录',
-        points: '积分明细'
+      const routes = {
+        recharge: '/recharge-records',
+        consume: '/consume-records',
+        points: '/points-detail'
       }
-      Toast(`${names[type]}功能开发中...`)
+      if (routes[type]) {
+        this.$router.push(routes[type])
+      }
     },
     openPointsPopup() {
       this.pointsPopupVisible = true
