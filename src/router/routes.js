@@ -167,6 +167,24 @@ const frameOut = [
     name: 'memberDay',
     meta: { auth: 1, title: '会员日' },
     component: () => import('@/views/user/MemberDay')
+  },
+  {
+    path: '/member-monthly-gift',
+    name: 'memberMonthlyGift',
+    meta: { auth: 1, title: '每月礼包' },
+    component: () => import('@/views/user/MemberMonthlyGift')
+  },
+  {
+    path: '/member-price',
+    name: 'memberPrice',
+    meta: { auth: 1, title: '会员价' },
+    component: () => import('@/views/user/MemberPrice')
+  },
+  {
+    path: '/member-birthday-privilege',
+    name: 'memberBirthdayPrivilege',
+    meta: { auth: 1, title: '生日特权' },
+    component: () => import('@/views/user/MemberBirthdayPrivilege')
   }
 ]
 
