@@ -1,15 +1,9 @@
 <template>
   <div class="member-day">
-    <van-nav-bar
-      title="会员日"
-      left-arrow
-      class="member-day-nav-bar"
-      @click-left="onClickLeft"
-    >
-      <template #right>
-        <van-icon name="question-o" size="20" color="white" @click="showRules = true" />
-      </template>
-    </van-nav-bar>
+    <div class="member-day-rules-btn" @click="showRules = true">
+      <van-icon name="question-o" size="16" color="#a1c4fd" />
+      <span>规则说明</span>
+    </div>
 
     <div v-if="!isMemberDay" class="member-day-countdown">
       <div class="member-day-countdown__title">
@@ -254,13 +248,12 @@
 </template>
 
 <script>
-import { NavBar, Icon, Button, Image, Grid, GridItem, Tag, Progress, Popup, Toast } from 'vant'
+import { Icon, Button, Image, Grid, GridItem, Tag, Progress, Popup, Toast } from 'vant'
 import { mockMemberDay } from '@/data/mock'
 
 export default {
   name: 'MemberDay',
   components: {
-    [NavBar.name]: NavBar,
     [Icon.name]: Icon,
     [Button.name]: Button,
     [Image.name]: Image,
@@ -319,9 +312,6 @@ export default {
     }
   },
   methods: {
-    onClickLeft() {
-      this.$router.go(-1)
-    },
     startCountdown() {
       const updateCountdown = () => {
         const now = new Date()
@@ -412,15 +402,17 @@ export default {
   background-color #f5f5f5
   padding-bottom 20px
 
-.member-day-nav-bar
-  background linear-gradient(90deg, #a1c4fd 0%, #c2e9fb 100%)
-
-  >>>.van-nav-bar__title
-    color white
-    font-weight 600
-
-  >>>.van-icon-arrow-left
-    color white
+.member-day-rules-btn
+  display flex
+  align-items center
+  justify-content flex-end
+  gap 4px
+  padding 12px 16px
+  background white
+  margin 0
+  font-size 12px
+  color #a1c4fd
+  cursor pointer
 
 .member-day-countdown
   background linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)

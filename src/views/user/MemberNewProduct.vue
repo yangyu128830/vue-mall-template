@@ -1,12 +1,5 @@
 <template>
   <div class="member-new-product">
-    <van-nav-bar
-      title="新品优先"
-      left-arrow
-      class="new-product-nav-bar"
-      @click-left="onClickLeft"
-    />
-
     <div class="new-product-banner">
       <div class="new-product-banner__content">
         <div class="new-product-banner__icon">
@@ -186,13 +179,12 @@
 </template>
 
 <script>
-import { NavBar, Icon, Button, Image, Tabs, Tab, Collapse, CollapseItem, Toast } from 'vant'
+import { Icon, Button, Image, Tabs, Tab, Collapse, CollapseItem, Toast } from 'vant'
 import { mockNewProducts, mockMemberLevels } from '@/data/mock'
 
 export default {
   name: 'MemberNewProduct',
   components: {
-    [NavBar.name]: NavBar,
     [Icon.name]: Icon,
     [Button.name]: Button,
     [Image.name]: Image,
@@ -259,9 +251,6 @@ export default {
     }
   },
   methods: {
-    onClickLeft() {
-      this.$router.go(-1)
-    },
     canAccessProduct(product) {
       const levelOrder = ['普通会员', '白银会员', '黄金会员', '铂金会员', '钻石会员', '皇冠会员']
       const currentIndex = levelOrder.indexOf(this.currentLevel)
@@ -291,16 +280,6 @@ export default {
   min-height 100vh
   background-color #f5f5f5
   padding-bottom 20px
-
-.new-product-nav-bar
-  background linear-gradient(90deg, #a8edea 0%, #fed6e3 100%)
-
-  >>>.van-nav-bar__title
-    color #333
-    font-weight 600
-
-  >>>.van-icon-arrow-left
-    color #333
 
 .new-product-banner
   background linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)

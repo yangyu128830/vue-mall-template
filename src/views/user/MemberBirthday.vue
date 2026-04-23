@@ -1,12 +1,5 @@
 <template>
   <div class="member-birthday">
-    <van-nav-bar
-      title="生日礼物"
-      left-arrow
-      class="birthday-nav-bar"
-      @click-left="onClickLeft"
-    />
-
     <div class="birthday-info-card">
       <div class="birthday-info-card__header">
         <div class="birthday-info-card__icon">
@@ -163,13 +156,12 @@
 </template>
 
 <script>
-import { NavBar, Icon, Button, Image, Popup, DatetimePicker, Collapse, CollapseItem, Toast } from 'vant'
+import { Icon, Button, Image, Popup, DatetimePicker, Collapse, CollapseItem, Toast } from 'vant'
 import { mockBirthdayGifts, mockMemberLevels } from '@/data/mock'
 
 export default {
   name: 'MemberBirthday',
   components: {
-    [NavBar.name]: NavBar,
     [Icon.name]: Icon,
     [Button.name]: Button,
     [Image.name]: Image,
@@ -241,9 +233,6 @@ export default {
     }
   },
   methods: {
-    onClickLeft() {
-      this.$router.go(-1)
-    },
     onBirthdayConfirm(value) {
       const year = value.getFullYear()
       const month = String(value.getMonth() + 1).padStart(2, '0')
@@ -278,16 +267,6 @@ export default {
   min-height 100vh
   background-color #f5f5f5
   padding-bottom 20px
-
-.birthday-nav-bar
-  background linear-gradient(90deg, #fa709a 0%, #fee140 100%)
-
-  >>>.van-nav-bar__title
-    color white
-    font-weight 600
-
-  >>>.van-icon-arrow-left
-    color white
 
 .birthday-info-card
   background white
