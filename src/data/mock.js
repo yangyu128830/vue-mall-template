@@ -841,3 +841,500 @@ export const mockOrderStats = {
   completed: 2,
   aftersale: 1
 }
+
+// 积分明细数据
+export const mockPointsRecords = [
+  {
+    id: 1,
+    type: 'income',
+    title: '购物获得积分',
+    description: '订单 DD202604220001',
+    amount: 258,
+    balance: 2580,
+    createTime: '2026-04-22 10:30'
+  },
+  {
+    id: 2,
+    type: 'expense',
+    title: '积分兑换优惠券',
+    description: '兑换 20元 优惠券',
+    amount: 200,
+    balance: 2322,
+    createTime: '2026-04-20 14:20'
+  },
+  {
+    id: 3,
+    type: 'income',
+    title: '签到获得积分',
+    description: '每日签到',
+    amount: 10,
+    balance: 2522,
+    createTime: '2026-04-21 08:00'
+  },
+  {
+    id: 4,
+    type: 'income',
+    title: '评价获得积分',
+    description: '评价订单 DD202604190004',
+    amount: 50,
+    balance: 2512,
+    createTime: '2026-04-20 16:30'
+  },
+  {
+    id: 5,
+    type: 'expense',
+    title: '积分抵扣消费',
+    description: '订单 DD202604180005',
+    amount: 100,
+    balance: 2462,
+    createTime: '2026-04-18 10:00'
+  },
+  {
+    id: 6,
+    type: 'income',
+    title: '购物获得积分',
+    description: '订单 DD202604150006',
+    amount: 259,
+    balance: 2562,
+    createTime: '2026-04-15 16:45'
+  }
+]
+
+// 积分可兑换的优惠券
+export const mockPointsCoupons = [
+  {
+    id: 1,
+    name: '10元优惠券',
+    amount: 10,
+    condition: 99,
+    pointsRequired: 100,
+    validity: '领取后7天有效',
+    stock: 99,
+    claimed: false
+  },
+  {
+    id: 2,
+    name: '20元优惠券',
+    amount: 20,
+    condition: 199,
+    pointsRequired: 200,
+    validity: '领取后7天有效',
+    stock: 50,
+    claimed: false
+  },
+  {
+    id: 3,
+    name: '50元优惠券',
+    amount: 50,
+    condition: 499,
+    pointsRequired: 500,
+    validity: '领取后7天有效',
+    stock: 20,
+    claimed: false
+  },
+  {
+    id: 4,
+    name: '100元优惠券',
+    amount: 100,
+    condition: 999,
+    pointsRequired: 1000,
+    validity: '领取后7天有效',
+    stock: 10,
+    claimed: false
+  },
+  {
+    id: 5,
+    name: '免邮券',
+    amount: 0,
+    condition: 0,
+    pointsRequired: 50,
+    validity: '领取后30天有效',
+    stock: 200,
+    claimed: false
+  }
+]
+
+// 会员等级体系
+export const mockMemberLevels = [
+  {
+    id: 1,
+    name: '普通会员',
+    minGrowth: 0,
+    maxGrowth: 99,
+    icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=member%20level%20icon%20bronze%20badge%20simple%20design&image_size=square',
+    color: '#8B4513',
+    bgColor: '#FFF8DC',
+    benefits: [
+      '注册即成为普通会员',
+      '享受基础会员价',
+      '积分抵现比例：0.1%',
+      '生日特权：生日当月购物双倍积分'
+    ]
+  },
+  {
+    id: 2,
+    name: '白银会员',
+    minGrowth: 100,
+    maxGrowth: 499,
+    icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=member%20level%20icon%20silver%20badge%20elegant%20design&image_size=square',
+    color: '#C0C0C0',
+    bgColor: '#F5F5F5',
+    benefits: [
+      '成长值达到100自动升级',
+      '享受9.8折会员价',
+      '积分抵现比例：0.2%',
+      '每月可领取1张10元优惠券',
+      '生日特权：生日当月购物2.5倍积分'
+    ]
+  },
+  {
+    id: 3,
+    name: '黄金会员',
+    minGrowth: 500,
+    maxGrowth: 1999,
+    icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=member%20level%20icon%20gold%20badge%20premium%20design&image_size=square',
+    color: '#FFD700',
+    bgColor: '#FFFACD',
+    benefits: [
+      '成长值达到500自动升级',
+      '享受9.5折会员价',
+      '积分抵现比例：0.5%',
+      '每月可领取1张20元优惠券',
+      '每月可领取2张免邮券',
+      '专属客服优先接待',
+      '生日特权：生日当月购物3倍积分'
+    ]
+  },
+  {
+    id: 4,
+    name: '铂金会员',
+    minGrowth: 2000,
+    maxGrowth: 4999,
+    icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=member%20level%20icon%20platinum%20badge%20luxury%20design&image_size=square',
+    color: '#E5E4E2',
+    bgColor: '#F8F8FF',
+    benefits: [
+      '成长值达到2000自动升级',
+      '享受9.2折会员价',
+      '积分抵现比例：1%',
+      '每月可领取1张50元优惠券',
+      '每月可领取4张免邮券',
+      '专属客服1对1服务',
+      '极速退款服务',
+      '生日特权：生日当月购物4倍积分，额外赠送生日礼包'
+    ]
+  },
+  {
+    id: 5,
+    name: '钻石会员',
+    minGrowth: 5000,
+    maxGrowth: 9999,
+    icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=member%20level%20icon%20diamond%20badge%20premium%20luxury&image_size=square',
+    color: '#B9F2FF',
+    bgColor: '#F0FFFF',
+    benefits: [
+      '成长值达到5000自动升级',
+      '享受8.8折会员价',
+      '积分抵现比例：2%',
+      '每月可领取1张100元优惠券',
+      '每月可领取6张免邮券',
+      '专属客服VIP通道',
+      '极速退款服务（2小时内到账）',
+      '新品优先购买权',
+      '生日特权：生日当月购物5倍积分，豪华生日礼包'
+    ]
+  },
+  {
+    id: 6,
+    name: '皇冠会员',
+    minGrowth: 10000,
+    maxGrowth: 999999,
+    icon: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=member%20level%20icon%20crown%20badge%20royal%20premium&image_size=square',
+    color: '#FFD700',
+    bgColor: '#FFF8DC',
+    benefits: [
+      '成长值达到10000自动升级',
+      '享受8.5折会员价',
+      '积分抵现比例：5%',
+      '每月可领取2张100元优惠券',
+      '每月可领取10张免邮券',
+      '专属客服经理服务',
+      '30天无理由退换货',
+      '新品优先体验权',
+      '每年赠送VIP专属礼盒',
+      '生日特权：生日当月购物10倍积分，至尊生日礼包'
+    ]
+  }
+]
+
+// 获得成长值的方法
+export const mockGrowthMethods = [
+  {
+    id: 1,
+    name: '购物消费',
+    icon: 'shopping-cart-o',
+    description: '每消费1元获得1成长值，会员等级越高，获得成长值越多',
+    dailyLimit: 9999,
+    growthPerAction: 1
+  },
+  {
+    id: 2,
+    name: '每日签到',
+    icon: 'calendar',
+    description: '每日签到获得5成长值，连续签到7天额外奖励20成长值',
+    dailyLimit: 25,
+    growthPerAction: 5
+  },
+  {
+    id: 3,
+    name: '商品评价',
+    icon: 'comment-o',
+    description: '对已购买商品进行评价，每评价1次获得10成长值，带图评价额外获得10成长值',
+    dailyLimit: 100,
+    growthPerAction: 10
+  },
+  {
+    id: 4,
+    name: '完善资料',
+    icon: 'manager',
+    description: '完善个人资料（头像、昵称、性别、生日等）可获得50成长值',
+    dailyLimit: 50,
+    growthPerAction: 50
+  },
+  {
+    id: 5,
+    name: '邀请好友',
+    icon: 'friends-o',
+    description: '成功邀请好友注册并完成首单，可获得100成长值',
+    dailyLimit: 1000,
+    growthPerAction: 100
+  },
+  {
+    id: 6,
+    name: '参与活动',
+    icon: 'gift-o',
+    description: '参与平台活动（如节日活动、限时任务等）可获得额外成长值',
+    dailyLimit: 9999,
+    growthPerAction: 50
+  }
+]
+
+// 高成长值带来的好处
+export const mockGrowthBenefits = [
+  {
+    id: 1,
+    title: '更低的购物价格',
+    description: '随着会员等级提升，可享受更低的会员折扣价格，最高可达8.5折',
+    icon: 'price-tag'
+  },
+  {
+    id: 2,
+    title: '更多的积分获取',
+    description: '高等级会员购物可获得更多积分，积分可用于兑换优惠券或抵现',
+    icon: 'gold-coin-o'
+  },
+  {
+    id: 3,
+    title: '更高的抵现比例',
+    description: '会员等级越高，积分抵现比例越高，最高可达5%的抵现比例',
+    icon: 'balance-pay'
+  },
+  {
+    id: 4,
+    title: '专属优惠券',
+    description: '每月可领取专属优惠券，等级越高，优惠券面额越大，数量越多',
+    icon: 'coupon'
+  },
+  {
+    id: 5,
+    title: '免邮特权',
+    description: '每月可领取多张免邮券，高等级会员免邮券更多，网购更省心',
+    icon: 'logistics'
+  },
+  {
+    id: 6,
+    title: '专属客服',
+    description: '享受专属客服服务，问题响应更快，处理更优先，体验更舒心',
+    icon: 'service-o'
+  },
+  {
+    id: 7,
+    title: '极速退款',
+    description: '高等级会员享受极速退款服务，最快2小时内到账，购物无忧',
+    icon: 'replay'
+  },
+  {
+    id: 8,
+    title: '新品优先',
+    description: '新品上市时，高等级会员可优先购买或优先体验，快人一步',
+    icon: 'new'
+  },
+  {
+    id: 9,
+    title: '生日特权',
+    description: '生日当月购物积分翻倍，还可获得专属生日礼包，等级越高礼包越豪华',
+    icon: 'like-o'
+  },
+  {
+    id: 10,
+    title: 'VIP礼盒',
+    description: '皇冠会员每年可获得平台赠送的VIP专属礼盒，内含精选好物',
+    icon: 'gift'
+  }
+]
+
+// 消费记录数据
+export const mockConsumeRecords = [
+  {
+    id: 1,
+    orderNo: 'DD202604220001',
+    title: '时尚简约男士商务衬衫 x2',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20men%20business%20shirt%20white%20cotton%20professional%20look&image_size=square',
+    amount: 258,
+    payAmount: 208,
+    discountAmount: 50,
+    payMethod: '微信支付',
+    createTime: '2026-04-22 10:30',
+    status: '待付款'
+  },
+  {
+    id: 2,
+    orderNo: 'DD202604210002',
+    title: '智能手表 多功能运动监测',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=smartwatch%20modern%20design%20fitness%20tracker%20black&image_size=square',
+    amount: 599,
+    payAmount: 599,
+    discountAmount: 0,
+    payMethod: '支付宝',
+    createTime: '2026-04-21 15:20',
+    status: '待付款'
+  },
+  {
+    id: 3,
+    orderNo: 'DD202604200003',
+    title: '运动休闲鞋 + 保湿护肤套装',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20sports%20sneakers%20white%20athletic%20shoes%20design&image_size=square',
+    amount: 458,
+    payAmount: 468,
+    discountAmount: 0,
+    freight: 10,
+    payMethod: '微信支付',
+    createTime: '2026-04-20 09:15',
+    status: '待发货'
+  },
+  {
+    id: 4,
+    orderNo: 'DD202604190004',
+    title: '真皮单肩斜挎女包',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=luxury%20leather%20handbag%20women%20fashion%20elegant%20design&image_size=square',
+    amount: 369,
+    payAmount: 319,
+    discountAmount: 50,
+    payMethod: '余额支付',
+    createTime: '2026-04-19 14:30',
+    status: '待收货'
+  },
+  {
+    id: 5,
+    orderNo: 'DD202604180005',
+    title: '韩版潮流女士连衣裙',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20women%20dress%20korean%20fashion%20pastel%20color&image_size=square',
+    amount: 199,
+    payAmount: 199,
+    discountAmount: 0,
+    payMethod: '支付宝',
+    createTime: '2026-04-18 10:00',
+    status: '待收货'
+  },
+  {
+    id: 6,
+    orderNo: 'DD202604150006',
+    title: '运动休闲鞋',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20sports%20sneakers%20white%20athletic%20shoes%20design&image_size=square',
+    amount: 259,
+    payAmount: 259,
+    discountAmount: 0,
+    payMethod: '微信支付',
+    createTime: '2026-04-15 16:45',
+    status: '已完成'
+  },
+  {
+    id: 7,
+    orderNo: 'DD202604120007',
+    title: '时尚简约男士商务衬衫',
+    image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=elegant%20men%20business%20shirt%20white%20cotton%20professional%20look&image_size=square',
+    amount: 129,
+    payAmount: 129,
+    discountAmount: 0,
+    payMethod: '余额支付',
+    createTime: '2026-04-12 11:20',
+    status: '已完成'
+  }
+]
+
+// 余额变动记录
+export const mockBalanceRecords = [
+  {
+    id: 1,
+    type: 'expense',
+    title: '购物消费',
+    description: '订单 DD202604190004',
+    amount: 319,
+    balance: 128.5,
+    createTime: '2026-04-19 14:35'
+  },
+  {
+    id: 2,
+    type: 'income',
+    title: '余额充值',
+    description: '支付宝充值',
+    amount: 500,
+    balance: 447.5,
+    createTime: '2026-04-18 20:00'
+  },
+  {
+    id: 3,
+    type: 'expense',
+    title: '购物消费',
+    description: '订单 DD202604120007',
+    amount: 129,
+    balance: 927.5,
+    createTime: '2026-04-12 11:25'
+  },
+  {
+    id: 4,
+    type: 'income',
+    title: '退款到账',
+    description: '订单 DD202604080008 退款',
+    amount: 599,
+    balance: 1056.5,
+    createTime: '2026-04-16 10:30'
+  },
+  {
+    id: 5,
+    type: 'expense',
+    title: '购物消费',
+    description: '订单 DD202604080008',
+    amount: 599,
+    balance: 457.5,
+    createTime: '2026-04-08 09:35'
+  },
+  {
+    id: 6,
+    type: 'income',
+    title: '余额充值',
+    description: '微信充值',
+    amount: 1000,
+    balance: 1056.5,
+    createTime: '2026-04-05 15:30'
+  },
+  {
+    id: 7,
+    type: 'expense',
+    title: '购买优惠券',
+    description: '购买50元优惠券',
+    amount: 45,
+    balance: 56.5,
+    createTime: '2026-04-03 10:00'
+  }
+]
