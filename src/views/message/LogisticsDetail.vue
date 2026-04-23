@@ -39,7 +39,7 @@
 
       <div class="logistics-detail__card">
         <div class="logistics-detail__card-title">物流追踪</div>
-        <van-steps :active="detail.detail.trackingSteps.length - 1" active-color="#667eea" inactive-color="#c8c9cc">
+        <van-steps :active="detail.detail.trackingSteps.length - 1" active-color="#667eea" inactive-color="#c8c9cc" direction="vertical">
           <van-step v-for="(step, index) in detail.detail.trackingSteps" :key="index">
             <div class="logistics-detail__step-content">
               <div class="logistics-detail__step-status">{{ step.status }}</div>
@@ -225,7 +225,7 @@ export default {
 
 .logistics-detail__step-content
   text-align left
-  padding 8px 0
+  padding 8px 0 16px 0
 
 .logistics-detail__step-status
   font-size 14px
@@ -241,4 +241,5 @@ export default {
 .logistics-detail__step-desc
   font-size 13px
   color #666
+  line-height 1.5
 </style>
