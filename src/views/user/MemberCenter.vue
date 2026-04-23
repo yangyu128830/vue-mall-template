@@ -488,14 +488,10 @@ export default {
       consumeRecords: mockConsumeRecords,
       balanceRecords: mockBalanceRecords,
       privileges: [
-        { name: '专属客服', icon: 'service-o', bgColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
-        { name: '极速退款', icon: 'balance-pay', bgColor: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
-        { name: '免运费', icon: 'logistics', bgColor: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
-        { name: '生日礼', icon: 'gift', bgColor: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' },
-        { name: '积分加倍', icon: 'gold-coin-o', bgColor: 'linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)' },
-        { name: '新品优先', icon: 'new', bgColor: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)' },
-        { name: '专属折扣', icon: 'price-tag', bgColor: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)' },
-        { name: '会员日', icon: 'calendar', bgColor: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)' }
+        { name: '专属客服', icon: 'service-o', bgColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', route: '/member-service' },
+        { name: '生日礼物', icon: 'gift', bgColor: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)', route: '/member-birthday' },
+        { name: '新品优先', icon: 'new', bgColor: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)', route: '/member-new-product' },
+        { name: '会员日', icon: 'calendar', bgColor: 'linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%)', route: '/member-day' }
       ]
     }
   },
@@ -504,7 +500,11 @@ export default {
       Toast('升级会员功能开发中...')
     },
     handlePrivilegeClick(privilege) {
-      Toast(`${privilege.name}功能开发中...`)
+      if (privilege.route) {
+        this.$router.push(privilege.route)
+      } else {
+        Toast(`${privilege.name}功能开发中...`)
+      }
     },
     goToExclusive(type) {
       const names = {
