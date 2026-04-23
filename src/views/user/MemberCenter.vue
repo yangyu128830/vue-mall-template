@@ -507,12 +507,14 @@ export default {
       }
     },
     goToExclusive(type) {
-      const names = {
-        coupon: '每月礼包',
-        price: '会员价',
-        birthday: '生日特权'
+      const routes = {
+        coupon: '/member-monthly-gift',
+        price: '/member-price',
+        birthday: '/member-birthday-privilege'
       }
-      Toast(`${names[type]}功能开发中...`)
+      if (routes[type]) {
+        this.$router.push(routes[type])
+      }
     },
     goToBill(type) {
       const names = {
