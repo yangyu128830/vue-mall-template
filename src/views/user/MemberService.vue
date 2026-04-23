@@ -1,16 +1,5 @@
 <template>
   <div class="member-service">
-    <van-nav-bar
-      title="专属客服"
-      left-arrow
-      class="service-nav-bar"
-      @click-left="onClickLeft"
-    >
-      <template #right>
-        <van-icon name="phone-o" size="20" color="white" />
-      </template>
-    </van-nav-bar>
-
     <div class="service-header">
       <div class="service-header__avatar">
         <van-icon name="service" size="40" color="#667eea" />
@@ -76,12 +65,11 @@
 </template>
 
 <script>
-import { NavBar, Icon, Field, Button } from 'vant'
+import { Icon, Field, Button } from 'vant'
 
 export default {
   name: 'MemberService',
   components: {
-    [NavBar.name]: NavBar,
     [Icon.name]: Icon,
     [Field.name]: Field,
     [Button.name]: Button
@@ -120,9 +108,6 @@ export default {
     this.scrollToBottom()
   },
   methods: {
-    onClickLeft() {
-      this.$router.go(-1)
-    },
     scrollToBottom() {
       this.$nextTick(() => {
         const chatContent = this.$refs.chatContent
@@ -201,19 +186,6 @@ export default {
   flex-direction column
   height 100vh
   background-color #f5f5f5
-
-.service-nav-bar
-  background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
-
-  >>>.van-nav-bar__title
-    color white
-    font-weight 600
-
-  >>>.van-nav-bar__text
-    color white
-
-  >>>.van-icon-arrow-left
-    color white
 
 .service-header
   display flex
