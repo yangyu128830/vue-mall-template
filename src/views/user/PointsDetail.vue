@@ -471,7 +471,7 @@ export default {
   min-height 100vh
 
 .points-detail__nav-bar
-  background linear-gradient(90deg, #ffd700 0%, #ff8c00 100%)
+  background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
   position fixed
   top 0
   left 0
@@ -486,7 +486,7 @@ export default {
     color white
 
 .points-detail__summary
-  background linear-gradient(135deg, #ffd700 0%, #ff8c00 100%)
+  background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
   padding 16px
   margin-top 46px
 
@@ -507,7 +507,7 @@ export default {
     width 56px
     height 56px
     border-radius 50%
-    background linear-gradient(135deg, #fff8dc 0%, #ffeb99 100%)
+    background linear-gradient(135deg, #e8eaf6 0%, #d1c4e9 100%)
     display flex
     align-items center
     justify-content center
@@ -578,7 +578,7 @@ export default {
     background #e8e8e8
 
   &--active
-    background linear-gradient(135deg, #ffd700 0%, #ff8c00 100%)
+    background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
     color white
 
 .filter-date
@@ -613,7 +613,7 @@ export default {
   border-radius 16px
   padding 0 20px
   font-size 13px
-  background linear-gradient(135deg, #ffd700 0%, #ff8c00 100%)
+  background linear-gradient(135deg, #667eea 0%, #764ba2 100%)
   border none
 
 .points-detail__tabs
@@ -627,7 +627,7 @@ export default {
     font-weight 500
 
   >>>.van-tabs__line
-    background linear-gradient(90deg, #ffd700 0%, #ff8c00 100%)
+    background linear-gradient(90deg, #667eea 0%, #764ba2 100%)
     height 3px
     border-radius 2px
 
@@ -650,7 +650,7 @@ export default {
 
   &:hover
     transform translateY(-2px)
-    box-shadow 0 4px 16px rgba(255, 215, 0, 0.15)
+    box-shadow 0 4px 16px rgba(102, 126, 234, 0.15)
 
   &__left
     display flex

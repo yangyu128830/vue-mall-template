@@ -49,7 +49,8 @@ export default {
     isTableNav() {
       const currentPath = this.$route.name
       const tablePaths = this.cache.map(item => item.toLowerCase())
-      return tablePaths.indexOf(currentPath) === -1
+      const hasNavBar = this.$route.meta.hasNavBar
+      return tablePaths.indexOf(currentPath) === -1 && !hasNavBar
     },
     getThemeName() {
       return `theme--${this.theme}`
